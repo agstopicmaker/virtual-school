@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co ws://127.0.0.1:* ws://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Virtual School</title>
+<style>
+:root{--bg:#f3f4fa;--card:#fff;--tx:#161a2b;--mut:#6a7089;--bd:#e4e6f1;--ac:#1685D4;--ac2:color-mix(in srgb,var(--ac) 11%,var(--card));--bad:#c0392b;--sh:0 1px 2px rgba(20,24,60,.05),0 10px 30px rgba(20,24,60,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1120;--card:#171b2f;--tx:#eceefb;--mut:#9aa0bd;--bd:#282d49;--bad:#ff9e92;--sh:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.top{background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+.in{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:1100px;margin:auto;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{height:38px;width:auto;max-width:90px;object-fit:contain;border-radius:8px}
+.brand h1{font-size:16px;line-height:1.2}.tag{font-size:11px;color:var(--mut);letter-spacing:.4px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#000));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.5px;flex:none}
+.mark.big{width:64px;height:64px;font-size:24px;border-radius:18px;margin:0 auto 10px}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:16px 0 6px}.hint{color:var(--mut);font-size:13px;margin:0 0 10px}
+nav{display:flex;gap:6px;padding:12px 16px 4px;max-width:1100px;margin:auto;overflow-x:auto}
+nav button{white-space:nowrap;border-radius:999px;padding:8px 14px}nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1100px;margin:auto;padding:8px 16px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.login{max-width:420px;margin:6vh auto 0;padding:0 14px}.hero{text-align:center;margin-bottom:16px}.hero h1{font-size:28px}.hero p{color:var(--mut);margin:4px 0 0}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:14px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--ac) 45%,transparent);border-color:var(--ac)}
+input[type=file]{padding:8px}
+.row{display:flex;gap:8px;margin-bottom:8px;align-items:center}.row input:first-child{flex:2}.row input{flex:1}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}.bar select{flex:1;min-width:130px}
+.chk label{display:inline-flex;gap:5px;margin-right:12px;color:var(--tx)}.chk input{width:auto}
+button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:9px 14px;cursor:pointer;font-size:13px;font-weight:500;transition:.15s}
+button:hover{border-color:var(--ac)}button.add{background:var(--ac2);color:var(--ac);border-color:transparent;font-weight:600}button.x{color:var(--bad)}
+.ok{color:#14804a;font-size:13px}.ko{color:var(--bad);font-size:13px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{padding:9px 8px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+tr:hover td{background:var(--ac2)}td input{min-width:110px}
+.code{font-size:24px;letter-spacing:4px;font-weight:700;color:var(--ac)}
+.logoBox{width:84px;height:84px;border:1px dashed var(--bd);border-radius:12px;display:grid;place-items:center;font-size:11px;color:var(--mut);overflow:hidden;background:#fff}.logoBox img{max-width:100%;max-height:100%}
+.sheet{--tx:#161a2b;--mut:#5b6178;--bd:#e3e6f0;background:#fff;color:#161a2b;border:1px solid var(--bd);border-radius:16px;padding:28px;max-width:780px;margin:auto;box-shadow:var(--sh)}
+.sheet tr:hover td{background:none}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--ac);padding-bottom:14px}
+.sh-id{display:flex;align-items:center;gap:12px}.sh-id img{height:64px;max-width:120px;object-fit:contain}
+.sh-school{font-size:20px;font-weight:700;line-height:1.2}.sh-sub{font-size:12px;color:var(--mut)}
+.sh-title{text-align:right}.sh-title b{display:block;font-size:15px;color:var(--ac);letter-spacing:1px}.sh-title span{font-size:13px;color:var(--mut)}
+.sheet small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.sh-stu{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0;background:#f5f6fb;border-radius:12px;padding:12px 14px}.sh-stu b{font-size:14px}
+.sh-tb th{background:var(--ac);color:#fff;font-size:11px}.sh-tb td,.sh-tb th{padding:8px;border-bottom:1px solid var(--bd)}
+.bw{width:110px}.bg{height:8px;background:#e8eaf4;border-radius:99px;overflow:hidden}.bg i{display:block;height:100%;background:var(--ac)}
+.sh-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}
+.sh-kpi>div{border:1px solid var(--bd);border-radius:12px;padding:10px 12px}.sh-kpi b{font-size:18px}
+.sh-kpi .big{background:var(--ac);color:#fff;grid-column:span 2;border-color:var(--ac)}.sh-kpi .big small{color:#ffffffcc}.sh-kpi .big b{font-size:30px}.sh-kpi em{font-size:14px;font-style:normal;opacity:.8}
+.okc{color:#14804a}.koc{color:#b3261e}
+.sign{display:flex;justify-content:space-between;gap:10px;margin-top:46px;font-size:13px;color:var(--mut)}.sign span{border-top:1px solid var(--bd);padding-top:6px;min-width:130px;text-align:center}
+@media print{.np{display:none!important}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet{border:none;box-shadow:none;padding:0}@page{margin:12mm}}
+.ic{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bgdeco{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--ac);opacity:.09;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.hero-mark{width:170px;margin:0 auto 4px}.hero-mark svg,.hmark svg{width:100%;height:auto;display:block}.hmark{width:46px;flex:none}
+.wm-h{font-size:32px;letter-spacing:-1px;font-weight:800}.wm-h b{background:linear-gradient(90deg,#22C7B8,#1685D4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ico-row{display:flex;justify-content:center;gap:14px;color:var(--ac);opacity:.8;margin:12px 0 2px;flex-wrap:wrap}.ico-row .ic{width:24px;height:24px}
+.sp{transform-origin:214px 69px;animation:tw 2.6s ease-in-out infinite}.sp2{transform-origin:60px 188px;animation:tw 3.2s ease-in-out infinite .8s}
+@keyframes tw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.6}}
+.bk{animation:fl 4s ease-in-out infinite}@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}.chips div{background:var(--ac2);border-radius:12px;padding:8px 14px}.chips b{display:block;font-size:18px;color:var(--ac)}.chips small{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.ck{display:flex;align-items:center;gap:8px;color:var(--tx);font-size:13px;margin:0 0 6px}.ck input{width:auto}
+.pv{background:#e6eaf1;border-radius:14px;padding:14px;overflow-x:auto}
+.sheet{position:relative;overflow:hidden}.sheet+.sheet{margin-top:16px}
+.wm{position:absolute;right:-40px;top:32%;width:360px;height:360px;opacity:.05;color:var(--ac);pointer-events:none;stroke-width:.9}
+.sh-ico{display:flex;justify-content:center;gap:18px;color:var(--ac);opacity:.55;margin-top:18px}.sh-ico .ic{width:20px;height:20px}
+.sh-obs{border:1px dashed var(--bd);border-radius:12px;padding:10px 12px;min-height:74px;margin-top:6px}
+.sh-foot{text-align:center;font-size:12px;color:var(--mut);margin-top:16px}
+.sign{display:flex;justify-content:flex-end;margin-top:46px;font-size:13px;color:var(--mut)}.sign div{min-width:210px;text-align:center;border-top:1px solid var(--bd);padding-top:6px}.sign b{display:block;color:var(--tx)}
+.t-classique{--ac:#222}.t-classique.sheet{border:2px solid #222;border-radius:0}.t-classique .sh-top{border-bottom:2px solid #222}.t-classique .sh-stu{background:#fff;border:1px solid #222;border-radius:0}.t-classique .sh-kpi>div{border-radius:0;border:1px solid #222}.t-classique .sh-tb th{background:#eee;color:#000}.t-classique .sh-kpi .big{background:#fff;color:#000}.t-classique .sh-kpi .big small{color:#555}
+.t-elegant.sheet{border:4px double var(--ac)}.t-elegant .sh-school,.t-elegant .sh-title b{font-family:Georgia,serif}
+.f-serif{font-family:Georgia,"Times New Roman",serif}
+@media print{.sheet{break-after:page;margin:0!important}.sheet:last-child{break-after:auto}.pv{padding:0;background:none}}
+a.btn{display:inline-block;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:500;text-decoration:none}a.btn:hover{border-color:var(--ac)}
+.sh-abs{font-size:12px;color:var(--mut);margin:-4px 0 10px}
+.tag2{display:inline-block;border-radius:99px;padding:2px 10px;font-size:11px;font-weight:600}.st-ok{background:#dcfce7;color:#14804a}.st-part{background:#fef3c7;color:#92600a}.st-due{background:#fee2e2;color:#b3261e}
+.hist{display:flex;gap:10px;align-items:flex-end;height:130px;margin:10px 0 4px}.hist div{flex:1;text-align:center;font-size:11px;color:var(--mut);display:flex;flex-direction:column;justify-content:flex-end;height:100%}.hist i{display:block;background:var(--ac);border-radius:6px 6px 0 0;margin-bottom:4px}
+.net{position:fixed;left:0;right:0;top:0;z-index:50;background:#10243A;color:#fff;text-align:center;padding:8px 12px;font-size:13px;display:none;align-items:center;justify-content:center;gap:10px}.net.show{display:flex}.net.off{background:#92600a}
+.spin{animation:spin 2.2s linear infinite}.spin.d2{animation-duration:3s;animation-direction:reverse}.spin.d3{animation-duration:4s}@keyframes spin{to{transform:rotate(360deg)}}
+.splash{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;align-content:center;min-height:70vh;color:var(--ac)}.splash p{flex-basis:100%;text-align:center;color:var(--mut);margin:0}
+.warn{max-width:1068px;margin:8px auto;padding:10px 14px;border-radius:12px;background:#fff4d6;color:#5a4300;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3M7.5 15h9"/></symbol>
+<symbol id="i-dna" viewBox="0 0 24 24"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6M8.5 7h7M8.5 17h7M7.5 12h9"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></symbol>
+<symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 4c-8 0-13 5-13 12l-3 4M20 4c0 8-5 13-12 13M9 15l7-7"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7l-6 14M12 7l6 14M8.5 15h7"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.8c.7.6 1 1.4 1 2.2h5c0-.8.3-1.6 1-2.2A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-pi" viewBox="0 0 24 24"><path d="M4 7h16M8 7v11M16 7v9c0 1.5 1 2 2.5 2"/></symbol>
+</defs></svg>
+<svg class="bgdeco np" aria-hidden="true"><defs><pattern id="pt" width="260" height="260" patternUnits="userSpaceOnUse">
+<use href="#i-atom" x="20" y="20" width="46" height="46"/><use href="#i-book" x="150" y="30" width="46" height="46"/><use href="#i-flask" x="80" y="110" width="44" height="44"/><use href="#i-quill" x="190" y="140" width="42" height="42"/><use href="#i-dna" x="14" y="170" width="44" height="44"/><use href="#i-compass" x="110" y="200" width="42" height="42"/><use href="#i-pi" x="205" y="215" width="34" height="34"/></pattern></defs><rect width="100%" height="100%" fill="url(#pt)"/></svg>
+<div id="net" class="net"></div><div id="app"><div class="splash"><svg class="ic spin"><use href="#i-atom"/></svg><svg class="ic spin d2"><use href="#i-book"/></svg><svg class="ic spin d3"><use href="#i-globe"/></svg><p>Chargement… en attente de la connexion</p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+if(typeof supabase==="undefined"){document.getElementById("app").innerHTML='<div class="splash"><svg class="ic spin"><use href="#i-atom"/></svg><svg class="ic spin d2"><use href="#i-book"/></svg><svg class="ic spin d3"><use href="#i-globe"/></svg><p>En attente de la connexion… la page se rechargera automatiquement.</p></div>';addEventListener("online",()=>location.reload());throw new Error("offline")}
+const CFG=window.APP_CONFIG||{};
+if(!CFG.url||CFG.url.includes("VOTRE")){document.getElementById("app").innerHTML='<main><div class="card login"><h1>Configuration manquante</h1><p class="hint">Ouvrez le fichier config.js et collez-y l’adresse et la clé publique de votre projet Supabase.</p></div></main>';throw new Error("config")}
+let REC=/type=recovery/.test(location.hash);
+const PQ=new URLSearchParams(location.search).get("parent");
+let inflight=0,slow=false,slowT=null;
+const NETI='<svg class="ic spin" style="width:18px;height:18px"><use href="#i-atom"/></svg><svg class="ic spin d2" style="width:18px;height:18px"><use href="#i-book"/></svg>';
+function netState(){const n=document.getElementById("net");if(!n)return;
+if(!navigator.onLine){n.className="net show off";n.innerHTML=NETI+"<span>Hors connexion — en attente du réseau… Vos données déjà enregistrées sont en sécurité.</span>"}
+else if(inflight>0&&slow){n.className="net show";n.innerHTML=NETI+"<span>Connexion lente — en attente…</span>"}else n.className="net"}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function netFetch(url,opt){inflight++;clearTimeout(slowT);slowT=setTimeout(()=>{slow=true;netState()},4000);
+const get=!opt||!opt.method||opt.method==="GET";
+try{for(let i=0;;i++){try{return await fetch(url,opt)}catch(e){slow=true;netState();if(!get||i>=3)throw e;await sleep(1500*(i+1))}}}
+finally{inflight--;if(!inflight){clearTimeout(slowT);slow=false}netState()}}
+addEventListener("online",netState);addEventListener("offline",netState);
+const sb=supabase.createClient(CFG.url,CFG.key,{auth:{lock:async(name,acquireTimeout,fn)=>await fn()},global:{fetch:netFetch}});
+sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY"){REC=true;UI.mode="recover";PR=null;render()}});
+let PR=null,SID=null,T;
+const D={school:"",invite:"",levels:[],classMap:{},brand:{logo:"",color:"#1685D4",addr:"",year:""},students:[],notes:{},profs:[],req:[],log:[]};
+const PV={res:null,sel:""};
+let BILL=null,OW=null,SUG=[],MFS=false,MFE=null,PROOF="",SFILE="";const OWF={};
+const UI={tab:"",lv:"",p:"",cl:"",sub:"",ty:"",st:"",mode:"login"};
+const BS0={tpl:"moderne",font:"sans",title:"BULLETIN DE NOTES",logo:true,name:true,addr:true,year:true,stu:true,col:{coef:true,det:false,avg:true,cls:true,rk:false,bar:true,app:true},kpi:{g:true,rk:true,cls:true,mm:false,men:true,dec:true,ann:true},obs:false,abs:true,deco:true,sign:true,signLbl:"La direction",signName:"",foot:""};
+const mergeBs=b=>({...BS0,...b,col:{...BS0.col,...(b.col||{})},kpi:{...BS0.kpi,...(b.kpi||{})}});D.bs=mergeBs({});D.abs=[];D.pay=[];D.payh=[];D.codes={};D.fees={};D.cur="FCFA";D.portal="";D.pub=new Set();
+const VSMARK=`<svg viewBox="-16 -8 320 270" xmlns="http://www.w3.org/2000/svg" aria-label="Virtual School"><defs><linearGradient id="vsS" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22C7B8"/><stop offset="1" stop-color="#1685D4"/></linearGradient><linearGradient id="vsP" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F3FBFF"/><stop offset="1" stop-color="#DFF8F4"/></linearGradient></defs><rect x="18" y="10" width="252" height="218" rx="58" fill="#10243A"/><rect x="39" y="31" width="210" height="174" rx="43" fill="url(#vsS)"/><rect x="39" y="31" width="210" height="174" rx="43" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+<g transform="rotate(-14 144 118)"><ellipse cx="144" cy="118" rx="150" ry="54" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><circle r="8" fill="#FFD76A"><animateMotion dur="7s" repeatCount="indefinite" path="M-6,118 a150,54 0 1,0 300,0 a150,54 0 1,0 -300,0"/></circle></g>
+<path class="sp" d="M214 52l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#FFF3B0"/><path class="sp2" d="M60 178l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" fill-opacity=".85"/>
+<g class="bk"><path d="M63 113c25-12 49-9 73 8v49c-24-17-48-20-73-8z" fill="url(#vsP)"/><path d="M208 113c-25-12-49-9-72 8v49c23-17 47-20 72-8z" fill="#fff"/><path d="M136 121v49" stroke="#85D8D2" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M76 127c17-6 34-3 48 5M76 141c16-5 31-2 44 5M196 127c-16-6-33-3-46 5M196 141c-15-5-30-2-43 5" fill="none" stroke="#A7C8D4" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M115 232h58M144 228v14M108 242h72" fill="none" stroke="#3b5b78" stroke-width="9" stroke-linecap="round"/></svg>`;
+const nid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const val=i=>document.getElementById(i).value;
+const ck=r=>{if(r.error)throw r.error;return r};
+const fmt=t=>new Date(t).toLocaleString("fr-FR");
+
+const TPL=[
+{name:"Trimestriel sur 20",scale:20,pass:10,dec:2,periods:["Trimestre 1","Trimestre 2","Trimestre 3"],types:[["Interrogation",30],["Devoir",30],["Composition",40]],subjects:[["Mathématiques",4],["Français",4],["Anglais",2],["Histoire-Géo",2],["SVT",2],["Physique-Chimie",2]],mentions:[["Excellent",16],["Très bien",14],["Bien",12],["Assez bien",10]]},
+{name:"Semestriel sur 20",scale:20,pass:10,dec:2,periods:["Semestre 1","Semestre 2"],types:[["Devoir",40],["Composition",60]],subjects:[["Mathématiques",5],["Français",5],["Anglais",3],["Histoire-Géo",3],["SVT",3],["Physique-Chimie",3]],mentions:[["Très bien",16],["Bien",14],["Assez bien",12],["Passable",10]]},
+{name:"Primaire sur 10",scale:10,pass:5,dec:1,periods:["Trimestre 1","Trimestre 2","Trimestre 3"],types:[["Contrôle",40],["Composition",60]],subjects:[["Calcul",3],["Lecture",3],["Écriture",2],["Éveil",1]],mentions:[["Très bien",8],["Bien",7],["Assez bien",6],["Passable",5]]}];
+const mkLevel=(t,n)=>({i:nid(),n,scale:t.scale,pass:t.pass,dec:t.dec,periods:t.periods.map(n=>({i:nid(),n,w:1,lock:false})),types:t.types.map(([n,w])=>({i:nid(),n,w})),subjects:t.subjects.map(([n,c])=>({i:nid(),n,c})),mentions:t.mentions.map(([n,m])=>({i:nid(),n,m}))});
+const dupLevel=l=>({...l,i:nid(),n:l.n+" (copie)",periods:l.periods.map(x=>({...x,i:nid(),lock:false})),types:l.types.map(x=>({...x,i:nid()})),subjects:l.subjects.map(x=>({...x,i:nid()})),mentions:l.mentions.map(x=>({...x,i:nid()}))});
+
+/* ---------- Données et droits ---------- */
+const adm=()=>PR&&PR.role=="admin";
+const classes=()=>[...new Set(D.students.map(s=>s.cl))];
+const profCl=subs=>[...new Set(subs.map(x=>x.slice(0,x.lastIndexOf("|"))))];
+const LV=cl=>D.levels.find(l=>l.i==D.classMap[cl])||D.levels[0];
+const CL=()=>D.levels.find(l=>l.i==UI.lv)||D.levels[0];
+const myCl=()=>adm()?classes():profCl(PR.subs||[]).filter(c=>classes().includes(c));
+const mySub=cl=>{const L=LV(cl);return adm()?L.subjects:L.subjects.filter(s=>(PR.subs||[]).includes(cl+"|"+s.i))};
+const LG=()=>/^data:image\//.test(D.brand.logo||"")?D.brand.logo:"";
+function applyBrand(){document.documentElement.style.setProperty("--ac",PR&&/^#[0-9a-f]{6}$/i.test(D.brand.color||"")?D.brand.color:"#1685D4")}
+function setLogo(f){return new Promise(ok=>{if(f.size>5e6){alert("Image trop lourde (5 Mo maximum).");return ok()}
+const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=async()=>{const k=Math.min(1,240/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);D.brand.logo=c.toDataURL("image/webp",.9);try{await saveCfg()}catch(e){alert(e.message)}render();ok()};im.onerror=()=>{alert("Image illisible.");ok()};im.src=r.result};r.readAsDataURL(f)})}
+const okLogo=l=>/^data:image\//.test(l||"")?l:"";
+const today=()=>new Date().toISOString().slice(0,10);
+const money=v=>new Intl.NumberFormat("fr-FR").format(Math.round(v||0))+" "+D.cur;
+const plink=()=>location.origin+location.pathname+"?parent="+D.portal;
+const wa=(ph,t)=>"https://wa.me/"+(ph||"").replace(/\D/g,"")+"?text="+encodeURIComponent(t);
+const sms=(ph,t)=>"sms:"+(ph||"")+"?body="+encodeURIComponent(t);
+const paidOf=id=>D.pay.filter(p=>p.student_id==id&&!p.voided).reduce((u,p)=>u+Number(p.amount),0);
+async function loadAbs(){D.abs=await fetchAll("absences","*",q=>q.order("created_at",{ascending:false}))}
+async function loadPay(){D.pay=await fetchAll("payments","*",q=>q.order("created_at",{ascending:false}));D.payh=await fetchAll("payment_history","*",q=>q.order("id",{ascending:false}))}
+function fileToData(f,max,q){return new Promise(res=>{if(!f)return res("");const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/webp",q))};im.onerror=()=>res("");im.src=r.result};r.readAsDataURL(f)})}
+async function loadSug(){SUG=ck(await sb.rpc("my_suggestions")).data||[]}
+async function loadOwner(){OW=ck(await sb.rpc("owner_overview")).data}
+async function loadMfa(){try{const f=await sb.auth.mfa.listFactors();MFS=!!(f.data&&f.data.totp&&f.data.totp.some(x=>x.status==="verified"))}catch{}}
+const bmsg=t=>{const m=document.getElementById("bmsg");if(m)m.textContent=t};
+async function doMfa(){const code=val("mc").trim(),f=await sb.auth.mfa.listFactors(),tt=(f.data&&f.data.totp)||[],fa=tt.find(x=>x.status==="verified")||tt[0];
+if(!fa)return msg("Aucun appareil enregistré.");
+const ch=await sb.auth.mfa.challenge({factorId:fa.id});if(ch.error)return msg(ch.error.message);
+const v=await sb.auth.mfa.verify({factorId:fa.id,challengeId:ch.data.id,code});if(v.error)return msg("Code incorrect.");
+UI.mode="login";await afterLogin()}
+async function loadAdmin(){await loadPay();D.codes={};ck(await sb.rpc("admin_codes")).data.forEach(x=>D.codes[x.id]={c:x.pcode,p:x.phone||""});
+D.pub=new Set((await fetchAll("published","student_id,period",q=>q.order("at"))).map(x=>x.student_id+"|"+x.period))}
+async function fetchAll(tbl,cols,build){let out=[],from=0;for(;;){let q=sb.from(tbl).select(cols);if(build)q=build(q);const{data,error}=await q.range(from,from+999);if(error)throw error;out=out.concat(data);if(data.length<1000)break;from+=1000}return out}
+const saveCfg=async()=>ck(await sb.from("schools").update({name:D.school,config:{levels:D.levels,classMap:D.classMap,brand:D.brand,bulletin:D.bs,fees:D.fees,cur:D.cur}}).eq("id",SID));
+async function loadAll(){
+const sc=ck(await sb.from("schools").select("*").eq("id",SID).single()).data,c=sc.config||{};
+D.school=sc.name;D.invite=sc.invite;D.portal=sc.portal;D.fees=c.fees||{};D.cur=c.cur||"FCFA";let mig=false;D.bs=mergeBs(c.bulletin||{});D.brand=Object.assign({logo:"",color:"#1685D4",addr:"",year:""},c.brand||{});
+if(c.levels&&c.levels.length){D.levels=c.levels;D.classMap=c.classMap||{}}
+else if(c.periods){D.levels=[{i:nid(),n:"Niveau 1",scale:c.scale,pass:c.pass,dec:c.dec,periods:c.periods,types:c.types,subjects:c.subjects,mentions:c.mentions}];D.classMap={};mig=true}
+else{D.levels=[mkLevel(TPL[0],"Niveau 1")];D.classMap={};mig=true}
+if(mig&&adm())await saveCfg();
+D.students=(await fetchAll("students","id,name,cl,mat",q=>q.order("mat"))).map(x=>({i:x.id,n:x.name,cl:x.cl,mat:x.mat}));
+D.notes={};(await fetchAll("notes","k,v",q=>q.order("k"))).forEach(x=>D.notes[x.k]=x.v);
+await loadAbs();
+D.req=ck(await sb.from("requests").select("*").order("created_at",{ascending:false}).limit(300)).data.map(r=>({i:r.id,k:r.k,o:r.old_v||"",v:r.new_v,w:r.by_name,t:fmt(r.created_at),s:r.status}));
+if(adm()){await loadAdmin();D.profs=ck(await sb.from("profiles").select("*").eq("school_id",SID)).data.filter(x=>x.role=="prof").map(x=>({i:x.id,n:x.full_name,ok:x.approved,classes:x.classes||[],subs:x.subs||[]}));
+D.log=ck(await sb.from("audit").select("*").order("id",{ascending:false}).limit(100)).data.map(l=>({t:fmt(l.at),w:l.who,k:l.what,o:l.old_v||"",v:l.new_v||""}))}}
+async function reload(){try{const{data}=await sb.from("profiles").select("*").eq("id",PR.id).single();PR=data;BILL=ck(await sb.rpc("billing_status")).data;if(PR.approved&&BILL&&BILL.active)await loadAll()}catch(e){alert(e.message||e)}render()}
+
+/* ---------- Authentification ---------- */
+const msg=(t,good)=>{const m=document.getElementById("msg");if(m){m.textContent=t;m.className=good?"ok":"ko"}};
+async function afterLogin(){
+try{const aal=(await sb.auth.mfa.getAuthenticatorAssuranceLevel()).data;
+if(aal&&aal.nextLevel==="aal2"&&aal.currentLevel!=="aal2"){UI.mode="mfa";PR=null;render();return}
+const{data:{user}}=await sb.auth.getUser();
+let{data:pr}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();
+if(!pr){const m=user.user_metadata||{};
+const r=m.mode=="create"?await sb.rpc("register_school",{p_name:m.school||"Mon établissement",p_full:m.full||"Administrateur",p_phone:m.phone||""}):await sb.rpc("join_school",{p_invite:m.invite||"",p_full:m.full||"Professeur"});
+if(r.error){await sb.auth.signOut();render();msg(r.error.message);return}
+pr=ck(await sb.from("profiles").select("*").eq("id",user.id).single()).data}
+PR=pr;SID=pr.school_id;UI.tab=adm()?"rules":"notes";BILL=ck(await sb.rpc("billing_status")).data;if(PR.approved&&BILL&&BILL.active)await loadAll();touch();render()}
+catch(e){msg(e.message||String(e))}}
+async function doLogin(){const{error}=await sb.auth.signInWithPassword({email:val("em").trim(),password:val("pw")});if(error){msg(error.message);return}await afterLogin()}
+async function doSignup(){const mode=UI.mode,full=val("fn").trim(),pw=val("pw");
+if(!full||pw.length<8)return msg("Nom requis et mot de passe de 8 caractères minimum.");
+const meta={mode,full,school:mode=="create"?val("sn").trim():"",invite:mode=="join"?val("ic").trim():"",phone:mode=="create"?val("sp").trim():""};
+if(mode=="create"&&val("sp").replace(/\D/g,"").length<8)return msg("Numéro de téléphone de l’établissement requis.");
+if(mode=="create"&&!meta.school)return msg("Nom de l’établissement requis.");
+if(mode=="join"&&!meta.invite)return msg("Code de l’établissement requis.");
+const{data,error}=await sb.auth.signUp({email:val("em").trim(),password:pw,options:{data:meta}});
+if(error)return msg(error.message);
+if(data.session)await afterLogin();else{UI.mode="login";render();msg("Compte créé. Confirmez votre e-mail, puis connectez-vous.",true)}}
+function touch(){clearTimeout(T);if(PR)T=setTimeout(async()=>{await sb.auth.signOut();PR=null;render()},900000)}
+["click","keydown"].forEach(e=>document.addEventListener(e,touch));
+
+/* ---------- Calculs (par niveau) ---------- */
+const fx=(L,x)=>x==null?"–":x.toFixed(Math.max(0,Math.min(3,L.dec)));
+const parse=(v,sc)=>(v||"").split(/[;\s]+/).map(x=>parseFloat(x.replace(",","."))).filter(x=>!isNaN(x)&&x>=0&&x<=sc);
+function sAvg(L,p,st,sub){let a=0,w=0;L.types.forEach(t=>{const v=parse(D.notes[[p,st,sub,t.i].join("|")],L.scale);if(v.length){a+=v.reduce((x,y)=>x+y,0)/v.length*t.w;w+=+t.w}});return w>0?a/w:null}
+function gen(L,p,st){let sum=0,cs=0;const subs={};L.subjects.forEach(s=>{const m=sAvg(L,p,st,s.i);subs[s.i]=m;if(m!=null){sum+=m*s.c;cs+=+s.c}});return{subs,g:cs?sum/cs:null}}
+function rankOf(L,p,s){const my=gen(L,p,s.i).g;if(my==null)return null;const gs=D.students.filter(x=>x.cl==s.cl).map(x=>gen(L,p,x.i).g).filter(g=>g!=null);return{r:1+gs.filter(g=>g>my+1e-9).length,n:gs.length}}
+function annual(L,s){let a=0,w=0;L.periods.forEach(p=>{const g=gen(L,p.i,s.i).g;if(g!=null){a+=g*p.w;w+=+p.w}});return w>0?a/w:null}
+const mention=(L,g)=>{if(g==null||!L.mentions.length)return"";const ms=[...L.mentions].sort((a,b)=>b.m-a.m);return(ms.find(x=>g>=x.m)||ms[ms.length-1]).n};
+const lab=k=>{const[p,st,sub,ty]=k.split("|"),all=a=>D.levels.flatMap(l=>l[a]),f=(a,i)=>(a.find(x=>x.i==i)||{}).n||"?";return f(all("periods"),p)+" · "+f(D.students,st)+" · "+f(all("subjects"),sub)+" · "+f(all("types"),ty)};
+async function setNote(k,v){v=v.trim();const old=D.notes[k]||"",S=D.students.find(x=>x.i==k.split("|")[1]),sc=LV(S?S.cl:"").scale;if(v==old)return"same";
+if(v&&v.split(/[;\s]+/).some(x=>{const n=parseFloat(x.replace(",","."));return isNaN(n)||n<0||n>sc}))return"bad";
+const r=await sb.rpc("save_note",{p_k:k,p_v:v,p_label:lab(k)});if(r.error){alert(r.error.message);return"err"}
+if(r.data=="ok"){if(v)D.notes[k]=v;else delete D.notes[k]}return r.data}
+
+/* ---------- Vues ---------- */
+const sel=(k,o)=>`<select data-u="${k}">${o.map(([v,l])=>`<option value="${esc(v)}"${v==UI[k]?" selected":""}>${esc(l)}</option>`).join("")}</select>`;
+const rows=(l,f1,f2,p1,p2,x)=>CL()[l].map(o=>`<div class="row"><input data-l="${l}" data-i="${o.i}" data-f="${f1}" value="${esc(o[f1])}" placeholder="${p1}"><input type="number" step="0.5" data-l="${l}" data-i="${o.i}" data-f="${f2}" value="${o[f2]}" placeholder="${p2}">${x?x(o):""}<button class="x" data-a="del" data-l="${l}" data-i="${o.i}">✕</button></div>`).join("");
+const twS=L=>{const w=L.types.reduce((a,t)=>a+(+t.w||0),0);return[w,"Total : "+w+" % "+(w==100?"✓":"(idéalement 100 %)")]};
+function ensure(){if(!D.levels.find(l=>l.i==UI.lv))UI.lv=D.levels[0].i;const c=myCl();if(!c.includes(UI.cl))UI.cl=c[0]||"";
+const L=LV(UI.cl),f=(k,a)=>{if(!a.find(x=>x.i==UI[k]))UI[k]=a[0]?a[0].i:""};f("p",L.periods);f("sub",mySub(UI.cl));f("ty",L.types)}
+
+const HERO=`<div class="hero"><div class="hero-mark">${VSMARK}</div><h1 class="wm-h">VIRTUAL <b>SCHOOL</b></h1><p>Notes, bulletins et suivi scolaire, simples et sécurisés.</p><div class="ico-row">${["atom","flask","dna","book","quill","globe","compass","cap"].map(k=>`<svg class="ic"><use href="#i-${k}"/></svg>`).join("")}</div></div>`;
+function vAuth(){const m=UI.mode,tabs=`<div class="bar">${[["login","Connexion"],["create","Créer mon école"],["join","Je suis professeur"]].map(([k,l])=>`<button data-a="mode" data-i="${k}" class="${m==k?"add":""}">${l}</button>`).join("")}</div>`;
+if(m=="mfa")return `<div class="login">${HERO}<div class="card"><h2 style="margin-top:0">Vérification en deux étapes</h2><p class="hint">Saisissez le code à 6 chiffres affiché par votre application d’authentification.</p><input id="mc" inputmode="numeric" autocomplete="one-time-code"><div id="msg" class="ko" style="margin-top:6px"></div><button class="add" data-a="mfaok" style="width:100%;margin-top:10px">Valider</button><button data-a="logout" style="width:100%;margin-top:8px">Annuler</button></div></div>`;
+if(m=="recover")return `<div class="login">${HERO}<div class="card"><h2 style="margin-top:0">Nouveau mot de passe</h2><label>Nouveau mot de passe (8 caractères minimum)</label><input id="np1" type="password" autocomplete="new-password"><label style="margin-top:8px">Confirmer</label><input id="np2" type="password" autocomplete="new-password"><div id="msg" class="ko" style="margin-top:6px"></div><button class="add" data-a="setpw" style="width:100%;margin-top:10px">Enregistrer</button></div></div>`;
+if(m=="forgot")return `<div class="login">${HERO}<div class="card"><h2 style="margin-top:0">Mot de passe oublié</h2><p class="hint">Saisissez votre e-mail : vous recevrez un lien pour choisir un nouveau mot de passe.</p><label>E-mail</label><input id="em" type="email"><div id="msg" class="ko" style="margin-top:6px"></div><button class="add" data-a="forgot" style="width:100%;margin-top:10px">Envoyer le lien</button><button data-a="mode" data-i="login" style="width:100%;margin-top:8px">← Retour</button></div></div>`;
+return `<div class="login">${HERO}<div class="card">${tabs}
+${m=="create"?'<label>Nom de l’établissement</label><input id="sn"><label style="margin-top:8px">Téléphone de l’établissement</label><input id="sp" type="tel" placeholder="+227…">':""}${m=="join"?'<label>Code de l’établissement (donné par l’administration)</label><input id="ic">':""}${m!="login"?'<label style="margin-top:8px">Votre nom complet</label><input id="fn">':""}
+<label style="margin-top:8px">E-mail</label><input id="em" type="email" autocomplete="username">
+<label style="margin-top:8px">Mot de passe</label><input id="pw" type="password" autocomplete="current-password">
+<div id="msg" class="ko" style="margin-top:6px"></div><button class="add" data-a="${m=="login"?"login":"signup"}" style="width:100%;margin-top:10px">${m=="login"?"Se connecter":"Créer le compte"}</button>
+${m=="login"?'<button data-a="mode" data-i="forgot" style="border:none;background:none;color:var(--ac);width:100%;margin-top:8px">Mot de passe oublié ?</button>':""}</div></div>`}
+async function doForgot(){const em=val("em").trim();if(!em)return msg("Saisissez votre e-mail.");
+const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+if(error)return msg(error.message);msg("Si cette adresse existe, un lien vient d’être envoyé. Pensez à vérifier les courriers indésirables.",true)}
+async function doSetPw(){const a=val("np1");if(a.length<8||a!==val("np2"))return msg("8 caractères minimum, identiques dans les deux cases.");
+const{error}=await sb.auth.updateUser({password:a});if(error)return msg(error.message);
+await sb.auth.signOut();REC=false;PR=null;UI.mode="login";try{history.replaceState(null,"",location.pathname)}catch{}render();msg("Mot de passe modifié. Connectez-vous.",true)}
+const vPending=()=>`<div class="card login"><h1>Compte en attente</h1><p class="hint">Votre compte doit être approuvé par l’administration de l’établissement. Revenez dans quelques instants.</p><div class="bar"><button class="add" data-a="refresh">Actualiser</button><button data-a="logout">Déconnexion</button></div></div>`;
+
+function vRules(){const L=CL(),[w,tx]=twS(L);
+return `<div class="card"><h2 style="margin-top:0">Identité de l’établissement</h2><p class="hint">Le logo, la couleur, l’année et l’adresse apparaissent sur les bulletins.</p>
+<div class="bar"><div class="logoBox">${LG()?`<img src="${esc(LG())}" alt="">`:"Aucun logo"}</div><div><label>Logo (image)</label><input type="file" accept="image/*" data-logo="1">${LG()?`<button class="x" data-a="rmlogo" style="margin-top:6px">Retirer le logo</button>`:""}</div></div>
+<div class="g2"><div><label>Couleur principale</label><input type="color" data-brand="color" value="${esc(D.brand.color)}" style="height:42px;padding:3px"></div>
+<div><label>Année scolaire</label><input data-brand="year" value="${esc(D.brand.year)}" placeholder="Ex. : 2026-2027"></div>
+<div><label>Adresse / contact</label><input data-brand="addr" value="${esc(D.brand.addr)}" placeholder="Ex. : BP 123, Niamey · Tél. 90 00 00 00"></div></div></div>
+<div class="card"><h2 style="margin-top:0">Établissement et niveaux</h2>
+<label>Nom de l’établissement</label><input data-f="school" value="${esc(D.school)}" style="margin-bottom:12px">
+<p class="hint">Chaque niveau (6ème, 3ème, Terminale…) a ses propres règles de calcul. Les classes sont rattachées à un niveau dans l’onglet Élèves.</p>
+<label>Niveau à modifier</label><div class="bar">${sel("lv",D.levels.map(l=>[l.i,l.n]))}<button data-a="dup">Dupliquer</button><button class="x" data-a="dellv">Supprimer</button></div>
+<label>Ajouter un niveau à partir d’un modèle</label><div class="bar">${TPL.map((t,k)=>`<button class="add" data-a="newlv" data-i="${k}">+ ${t.name}</button>`).join("")}</div></div>
+<div class="card"><h2 style="margin-top:0">Règles du niveau : ${esc(L.n)}</h2>
+<div class="g2"><div><label>Nom du niveau</label><input data-f="n" value="${esc(L.n)}"></div>
+<div><label>Barème (sur…)</label><input type="number" data-f="scale" value="${L.scale}"></div>
+<div><label>Moyenne de passage</label><input type="number" step="0.5" data-f="pass" value="${L.pass}"></div>
+<div><label>Chiffres après la virgule</label><input type="number" min="0" max="3" data-f="dec" value="${L.dec}"></div></div>
+<h2>Périodes</h2><p class="hint">Le poids sert à la moyenne annuelle. Une période verrouillée (🔒) n’accepte plus de notes des professeurs.</p>
+${rows("periods","n","w","Nom","Poids",o=>`<button data-a="lock" data-i="${o.i}">${o.lock?"🔒":"🔓"}</button>`)}<button class="add" data-a="add" data-l="periods">+ Période</button>
+<h2>Types d’évaluation (poids dans une matière, en %)</h2>${rows("types","n","w","Nom","%")}<button class="add" data-a="add" data-l="types">+ Type</button>
+<div id="tw" class="${w==100?"ok":"ko"}">${tx}</div>
+<h2>Matières et coefficients</h2>${rows("subjects","n","c","Matière","Coef.")}<button class="add" data-a="add" data-l="subjects">+ Matière</button>
+<h2>Mentions (à partir de quelle moyenne)</h2><p class="hint">Si une moyenne est inférieure à toutes les mentions, c’est la plus petite mention qui est attribuée.</p>${rows("mentions","n","m","Mention","Dès")}<button class="add" data-a="add" data-l="mentions">+ Mention</button></div>`}
+
+function vStud(){return `<div class="card"><h2 style="margin-top:0">Ajouter des élèves</h2><p class="hint">Indiquez la classe, son niveau (qui détermine les règles de calcul), collez les noms (un par ligne), puis cliquez sur Ajouter.</p>
+<div class="g2" style="margin-bottom:8px"><div><label>Classe</label><input id="bcl" value="${esc(UI.cl)}" placeholder="Ex. : 3ème A"></div>
+<div><label>Niveau (règles de calcul)</label><select id="blv">${D.levels.map(l=>`<option value="${l.i}">${esc(l.n)}</option>`).join("")}</select></div></div>
+<textarea id="bulk" rows="5" placeholder="Nom Prénom&#10;Nom Prénom"></textarea><button class="add" data-a="addst" style="margin-top:8px">+ Ajouter</button></div>
+${classes().length?`<div class="card"><h2 style="margin-top:0">Classes et règles de calcul</h2><p class="hint">Changer le niveau d’une classe qui a déjà des notes les rend invisibles dans les calculs : à éviter en cours d’année.</p>
+${classes().map(c=>`<div class="row"><div style="flex:1">${esc(c)}</div><select data-cm="${esc(c)}" style="flex:1">${D.levels.map(l=>`<option value="${l.i}"${LV(c).i==l.i?" selected":""}>${esc(l.n)}</option>`).join("")}</select></div>`).join("")}</div>`:""}
+<div class="card"><h2 style="margin-top:0">Élèves (${D.students.length})</h2><div class="scroll"><table><tr><th>Matricule</th><th>Nom</th><th>Classe</th><th></th></tr>
+${D.students.map(s=>`<tr><td>${s.mat}</td><td>${esc(s.n)}</td><td>${esc(s.cl)}</td><td><button class="x" data-a="delst" data-i="${s.i}">✕</button></td></tr>`).join("")}</table></div></div>`}
+
+function vProfs(){const P=D.profs.filter(p=>!p.ok),A=D.profs.filter(p=>p.ok);
+return `<div class="card"><h2 style="margin-top:0">Code de votre établissement</h2><p class="hint">Donnez ce code aux professeurs : ils créent leur compte avec « Je suis professeur », puis vous les approuvez ici.</p><div class="code">${esc(D.invite)}</div></div>
+${P.length?`<div class="card"><h2 style="margin-top:0">Professeurs à approuver</h2>${P.map(p=>`<div class="bar"><b>${esc(p.n)}</b><button class="add" data-a="approve" data-i="${p.i}">Approuver</button><button class="x" data-a="delprof" data-i="${p.i}">Refuser</button></div>`).join("")}</div>`:""}
+${A.map(p=>`<div class="card"><b>${esc(p.n)}</b><p class="hint" style="margin:6px 0 8px">Pour chaque classe, cochez les matières que ce professeur enseigne.</p>
+${classes().map(c=>{const L=LV(c);return`<div style="margin-bottom:8px"><b>${esc(c)}</b> <span class="hint">(${esc(L.n)})</span><div class="chk">${L.subjects.map(s=>`<label><input type="checkbox" data-ps="${p.i}" value="${esc(c)}|${s.i}"${p.subs.includes(c+"|"+s.i)?" checked":""}>${esc(s.n)}</label>`).join("")}</div></div>`}).join("")||"<span class='hint'>Ajoutez d’abord des élèves.</span>"}
+<div class="bar" style="margin-top:8px"><button class="x" data-a="delprof" data-i="${p.i}">Retirer ce professeur</button></div></div>`).join("")}`}
+
+function vNotes(){const L=LV(UI.cl),p=L.periods.find(x=>x.i==UI.p),lk=p&&p.lock&&!adm(),S=D.students.filter(s=>s.cl==UI.cl),mine=D.req.filter(r=>r.w==PR.full_name).slice(0,5);
+return `<div class="card"><h2 style="margin-top:0">Saisie des notes</h2>${myCl().length&&mySub(UI.cl).length?`<div class="bar">${sel("cl",myCl().map(c=>[c,c]))}${sel("p",L.periods.map(x=>[x.i,x.n]))}${sel("sub",mySub(UI.cl).map(x=>[x.i,x.n]))}${sel("ty",L.types.map(x=>[x.i,x.n]))}</div>
+<p class="hint">Barème de cette classe : sur ${L.scale}.</p>
+${lk?'<p class="ko">Période verrouillée : modification réservée à l’administration.</p>':'<p class="hint">Plusieurs notes : séparez-les par un espace (ex. : 12 14,5 9). Entrée passe à l’élève suivant. '+(adm()?"":"Une note déjà enregistrée ne peut être changée qu’avec l’accord de l’administration.")+"</p>"}
+${S.length?`<div class="scroll"><table><tr><th>Matricule</th><th>Élève</th><th>Notes</th></tr>${S.map(s=>{const k=[UI.p,s.i,UI.sub,UI.ty].join("|");return`<tr><td>${s.mat}</td><td>${esc(s.n)}</td><td><input data-n="${k}" value="${esc(D.notes[k]||"")}"${lk?" disabled":""}></td></tr>`}).join("")}</table></div>`:'<p class="hint">Aucun élève dans cette classe.</p>'}`:'<p class="hint">Aucune classe ou matière ne vous est attribuée. Contactez l’administration.</p>'}</div>
+${!adm()&&mine.length?`<div class="card"><h2 style="margin-top:0">Mes demandes</h2>${mine.map(r=>`<div class="hint">${esc(lab(r.k))} : ${esc(r.o)} → ${esc(r.v)} — ${r.s}</div>`).join("")}</div>`:""}`}
+
+function vReq(){const P=D.req.filter(r=>r.s=="en attente");
+return `<div class="card"><h2 style="margin-top:0">Demandes de modification (${P.length})</h2><p class="hint">Un professeur ne peut pas changer une note déjà enregistrée sans votre accord.</p>
+${P.length?`<div class="scroll"><table><tr><th>Date</th><th>Professeur</th><th>Note</th><th>Ancienne</th><th>Nouvelle</th><th></th></tr>${P.map(r=>`<tr><td>${esc(r.t)}</td><td>${esc(r.w)}</td><td>${esc(lab(r.k))}</td><td>${esc(r.o)}</td><td>${esc(r.v)}</td><td><button class="add" data-a="ok" data-i="${r.i}">Approuver</button> <button class="x" data-a="no" data-i="${r.i}">Refuser</button></td></tr>`).join("")}</table></div>`:'<p class="hint">Aucune demande en attente.</p>'}</div>`}
+
+function vBull(){const L=LV(UI.cl),R=D.students.filter(s=>s.cl==UI.cl).map(s=>({s,...gen(L,UI.p,s.i),a:annual(L,s)})).sort((a,b)=>(b.g??-1)-(a.g??-1)),
+gs=R.map(o=>o.g).filter(x=>x!=null),av=gs.length?gs.reduce((u,x)=>u+x,0)/gs.length:null;
+return `<div class="card"><h2 style="margin-top:0">Résultats de la classe</h2><div class="bar">${sel("cl",myCl().map(c=>[c,c]))}${sel("p",L.periods.map(x=>[x.i,x.n]))}${adm()?'<button class="add" data-a="sheets">🖨️ Tous les bulletins</button><button data-a="csv">⬇️ Export Excel (CSV)</button>':""}</div>
+<div class="chips"><div><b>${R.length}</b><small>Effectif</small></div><div><b>${fx(L,av)}</b><small>Moyenne de la classe</small></div><div><b>${gs.length?Math.round(gs.filter(x=>x>=L.pass).length/gs.length*100)+" %":"–"}</b><small>Taux de réussite</small></div><div><b>${gs.length?fx(L,Math.max(...gs)):"–"}</b><small>Meilleure moyenne</small></div><div><b>${gs.length?fx(L,Math.min(...gs)):"–"}</b><small>Plus faible</small></div></div>
+<div class="scroll"><table><tr><th>Rang</th><th>Élève</th>${L.subjects.map(x=>`<th>${esc(x.n)}</th>`).join("")}<th>Moy.</th><th>Mention</th><th>Annuelle</th><th></th></tr>
+${R.map(o=>{const rk=rankOf(L,UI.p,o.s);return`<tr><td>${rk?rk.r:"–"}</td><td>${esc(o.s.n)}</td>${L.subjects.map(x=>`<td>${fx(L,o.subs[x.i])}</td>`).join("")}<td><b>${fx(L,o.g)}</b></td><td>${esc(mention(L,o.g))}</td><td>${fx(L,o.a)}</td><td>${adm()?`<button class="add" data-a="sheet" data-i="${o.s.i}">Bulletin</button>`:""}</td></tr>`}).join("")}</table></div></div>`}
+
+const bget=p=>p.split(".").reduce((o,k)=>o[k],D.bs);
+const bc=(p,l)=>`<label class="ck"><input type="checkbox" data-bs="${p}"${bget(p)?" checked":""}>${l}</label>`;
+const bt=(p,l,ph)=>`<div><label>${l}</label><input data-bs="${p}" value="${esc(bget(p))}" placeholder="${ph||""}"></div>`;
+const bsel=(p,l,o)=>`<div><label>${l}</label><select data-bs="${p}">${o.map(([v,n])=>`<option value="${v}"${bget(p)==v?" selected":""}>${n}</option>`).join("")}</select></div>`;
+function bdata(s,L,p){const mates=D.students.filter(x=>x.cl==s.cl),{subs,g}=gen(L,p.i,s.i),G=mates.map(x=>gen(L,p.i,x.i).g).filter(x=>x!=null),sc=L.scale,
+avg=v=>v.length?v.reduce((u,y)=>u+y,0)/v.length:null,
+rows=L.subjects.map(x=>{const m=subs[x.i],v=mates.map(y=>sAvg(L,p.i,y.i,x.i)).filter(y=>y!=null);
+return{n:x.n,c:x.c,m,cm:avg(v),rk:m==null?null:(1+v.filter(y=>y>m+1e-9).length)+"/"+v.length,d:L.types.map(t=>avg(parse(D.notes[[p.i,s.i,x.i,t.i].join("|")],sc)))}}),
+ab=D.abs.filter(x=>x.student_id==s.i);
+return{s:{n:s.n,mat:s.mat,cl:s.cl},p:p.n,L:{scale:sc,pass:L.pass,dec:L.dec,types:L.types.map(t=>t.n)},rows,g,rk:rankOf(L,p.i,s),a:annual(L,s),eff:mates.length,cAvg:avg(G),mx:G.length?Math.max(...G):null,mn:G.length?Math.min(...G):null,men:mention(L,g),
+ab:{a:ab.filter(x=>x.kind=="absence").length,j:ab.filter(x=>x.kind=="absence"&&x.justified).length,r:ab.filter(x=>x.kind=="retard").length}}}
+function sheetFrom(X,B,br,school){const C=B.col,K=B.kpi,lv=X.L,sc=lv.scale,lg=okLogo(br.logo),f=v=>fx(lv,v),ok=X.g!=null&&X.g>=lv.pass,k=[],
+ap=m=>{if(m==null)return"";const r=m/sc;return r>=.8?"Excellent":r>=.7?"Très bien":r>=.6?"Bien":m>=lv.pass?"Passable":"Insuffisant"};
+if(K.g)k.push(`<div class="big"><small>Moyenne générale</small><b>${f(X.g)}<em> / ${sc}</em></b></div>`);
+if(K.rk)k.push(`<div><small>Rang</small><b>${X.rk?X.rk.r+" / "+X.rk.n:"–"}</b></div>`);
+if(K.cls)k.push(`<div><small>Moyenne de la classe</small><b>${f(X.cAvg)}</b></div>`);
+if(K.mm)k.push(`<div><small>Meilleure / plus faible</small><b>${X.mx!=null?f(X.mx)+" / "+f(X.mn):"–"}</b></div>`);
+if(K.men)k.push(`<div><small>Mention</small><b>${esc(X.men)||"–"}</b></div>`);
+if(K.dec)k.push(`<div><small>Décision</small><b class="${ok?"okc":"koc"}">${X.g==null?"–":ok?"Admis":"Non admis"}</b></div>`);
+if(K.ann&&X.a!=null)k.push(`<div><small>Moyenne annuelle</small><b>${f(X.a)}</b></div>`);
+const th=["<th>Matière</th>",C.coef?"<th>Coef.</th>":"",C.det?lv.types.map(t=>`<th>${esc(t)}</th>`).join(""):"",C.avg?"<th>Moyenne</th>":"",C.cls?"<th>Classe</th>":"",C.rk?"<th>Rang</th>":"",C.bar?'<th class="bw"></th>':"",C.app?"<th>Appréciation</th>":""].join("");
+const tr=X.rows.map(r=>`<tr><td>${esc(r.n)}</td>${C.coef?`<td>${r.c}</td>`:""}${C.det?r.d.map(v=>`<td>${f(v)}</td>`).join(""):""}${C.avg?`<td><b>${f(r.m)}</b></td>`:""}${C.cls?`<td>${f(r.cm)}</td>`:""}${C.rk?`<td>${r.rk||"–"}</td>`:""}${C.bar?`<td class="bw"><div class="bg"><i style="width:${r.m==null?0:Math.min(100,r.m/sc*100)}%"></i></div></td>`:""}${C.app?`<td>${ap(r.m)}</td>`:""}</tr>`).join("");
+return `<div class="sheet t-${B.tpl} f-${B.font}">${B.deco?'<svg class="ic wm"><use href="#i-book"/></svg>':""}
+<div class="sh-top"><div class="sh-id">${B.logo&&lg?`<img src="${esc(lg)}" alt="">`:""}<div>${B.name?`<div class="sh-school">${esc(school)}</div>`:""}${B.addr&&br.addr?`<div class="sh-sub">${esc(br.addr)}</div>`:""}</div></div><div class="sh-title"><b>${esc(B.title)}</b><span>${esc(X.p)}${B.year&&br.year?" · "+esc(br.year):""}</span></div></div>
+${B.stu?`<div class="sh-stu"><div><small>Élève</small><b>${esc(X.s.n)}</b></div><div><small>Matricule</small><b>${esc(X.s.mat)}</b></div><div><small>Classe</small><b>${esc(X.s.cl)}</b></div><div><small>Effectif</small><b>${X.eff}</b></div></div>`:""}
+<table class="sh-tb"><tr>${th}</tr>${tr}</table>${k.length?`<div class="sh-kpi">${k.join("")}</div>`:""}
+${B.abs&&X.ab?`<div class="sh-abs">Absences : ${X.ab.a} (dont ${X.ab.j} justifiée${X.ab.j>1?"s":""}) · Retards : ${X.ab.r}</div>`:""}
+${B.obs?'<div class="sh-obs"><small>Observation de la direction</small></div>':""}${B.sign?`<div class="sign"><div>${esc(B.signLbl)}${B.signName?`<b>${esc(B.signName)}</b>`:""}</div></div>`:""}${B.foot?`<div class="sh-foot">${esc(B.foot)}</div>`:""}
+${B.deco?`<div class="sh-ico">${["atom","flask","book","quill","globe","compass"].map(q=>`<svg class="ic"><use href="#i-${q}"/></svg>`).join("")}</div>`:""}</div>`}
+function sheetHTML(s){const L=LV(s.cl),p=L.periods.find(x=>x.i==UI.p)||L.periods[0];return p?sheetFrom(bdata(s,L,p),D.bs,D.brand,D.school):""}
+function vSheet(){const s=D.students.find(x=>x.i==UI.st);if(!s)return"";return `<div class="bar np"><button data-a="tab" data-i="bull">← Retour</button><button class="add" data-a="print">🖨️ Imprimer / PDF</button></div>${sheetHTML(s)}`}
+function vSheets(){const L=D.students.filter(s=>s.cl==UI.cl);return `<div class="bar np"><button data-a="tab" data-i="bull">← Retour</button><button class="add" data-a="print">🖨️ Imprimer les ${L.length} bulletins (PDF)</button></div>${L.map(x=>sheetHTML(x)).join("")}`}
+function vBs(){const s=D.students.find(x=>x.cl==UI.cl)||D.students[0];
+return `<div class="card"><h2 style="margin-top:0">Modèle du bulletin</h2><p class="hint">Choisissez ce qui apparaît sur les bulletins de tous les élèves. L’aperçu se met à jour à chaque changement. Seule la signature de l’administration est prévue.</p>
+<div class="g2">${bsel("tpl","Style",[["moderne","Moderne"],["classique","Classique (noir et blanc)"],["elegant","Élégant (double cadre)"]])}${bsel("font","Police",[["sans","Moderne (sans empattement)"],["serif","Classique (avec empattement)"]])}${bt("title","Titre du bulletin","BULLETIN DE NOTES")}</div>
+<h2>En-tête</h2><div>${bc("logo","Logo")}${bc("name","Nom de l’établissement")}${bc("addr","Adresse / contact")}${bc("year","Année scolaire")}${bc("stu","Bloc élève (nom, matricule, classe, effectif)")}</div>
+<h2>Colonnes du tableau</h2><div>${bc("col.coef","Coefficient")}${bc("col.det","Détail par type d’évaluation")}${bc("col.avg","Moyenne de l’élève")}${bc("col.cls","Moyenne de la classe")}${bc("col.rk","Rang par matière")}${bc("col.bar","Barre visuelle")}${bc("col.app","Appréciation")}</div>
+<h2>Résultats en bas du bulletin</h2><div>${bc("kpi.g","Moyenne générale")}${bc("kpi.rk","Rang")}${bc("kpi.cls","Moyenne de la classe")}${bc("kpi.mm","Meilleure et plus faible moyenne de la classe")}${bc("kpi.men","Mention")}${bc("kpi.dec","Décision (admis / non admis)")}${bc("kpi.ann","Moyenne annuelle")}${bc("abs","Absences et retards")}</div>
+<h2>Bas de page</h2><div>${bc("deco","Illustrations scientifiques et littéraires")}${bc("obs","Zone d’observation de la direction")}${bc("sign","Signature de l’administration")}</div>
+<div class="g2" style="margin-top:10px">${bt("signLbl","Libellé de la signature","La direction")}${bt("signName","Nom du directeur (facultatif)","")}${bt("foot","Message en bas de page (facultatif)","")}</div></div>
+<div class="card"><h2 style="margin-top:0">Aperçu</h2>${s?`<div class="pv">${sheetHTML(s)}</div>`:'<p class="hint">Ajoutez un élève dans l’onglet Élèves pour voir l’aperçu.</p>'}</div>`}
+
+
+function vAbs(){const day=UI.day||today(),S=D.students.filter(s=>s.cl==UI.cl),cnt=(id,k)=>D.abs.filter(a=>a.student_id==id&&a.kind==k).length,
+H=D.abs.filter(a=>S.some(s=>s.i==a.student_id)).slice(0,40),nm=id=>(D.students.find(s=>s.i==id)||{}).n||"?";
+return `<div class="card"><h2 style="margin-top:0">Absences et retards</h2>${myCl().length?`<div class="bar">${sel("cl",myCl().map(c=>[c,c]))}<input type="date" data-day="1" value="${day}" style="max-width:180px"></div>
+<p class="hint">Choisissez la date, puis cliquez sur Absent ou Retard pour chaque élève concerné.</p>
+${S.length?`<div class="scroll"><table><tr><th>Élève</th><th>Absences</th><th>Retards</th><th>Le ${esc(day)}</th></tr>${S.map(s=>{const t=D.abs.filter(a=>a.student_id==s.i&&a.day==day);
+return`<tr><td>${esc(s.n)}</td><td>${cnt(s.i,"absence")}</td><td>${cnt(s.i,"retard")}</td><td><button class="x" data-a="absent" data-i="${s.i}" data-k="absence">Absent</button> <button data-a="absent" data-i="${s.i}" data-k="retard">Retard</button>${t.length?` <span class="tag2 st-part">${t.map(a=>a.kind=="absence"?"absent":"retard").join(", ")}</span>`:""}${adm()&&t.length?` <a class="btn" target="_blank" href="${esc(wa((D.codes[s.i]||{}).p,"Bonjour, "+s.n+" a été "+(t[0].kind=="absence"?"absent(e)":"en retard")+" le "+day+" ("+D.school+")."))}">💬 Prévenir</a>`:""}</td></tr>`}).join("")}</table></div>`:'<p class="hint">Aucun élève dans cette classe.</p>'}`:'<p class="hint">Aucune classe ne vous est attribuée.</p>'}</div>
+<div class="card"><h2 style="margin-top:0">Historique récent</h2>${H.length?`<div class="scroll"><table><tr><th>Date</th><th>Élève</th><th>Type</th><th>Justifiée</th><th></th></tr>${H.map(a=>`<tr><td>${esc(a.day)}</td><td>${esc(nm(a.student_id))}</td><td>${a.kind=="absence"?"Absence":"Retard"}</td><td>${adm()?`<input type="checkbox" data-just="${a.id}"${a.justified?" checked":""} style="width:auto">`:(a.justified?"Oui":"Non")}</td><td>${adm()?`<button class="x" data-a="delabs" data-i="${a.id}">✕</button>`:""}</td></tr>`).join("")}</table></div>`:'<p class="hint">Aucune absence enregistrée.</p>'}</div>`}
+
+function vPar(){const S=D.students.filter(s=>s.cl==UI.cl),L=LV(UI.cl),pubN=S.filter(s=>D.pub.has(s.i+"|"+UI.p)).length,
+msgOf=s=>"Bonjour, les résultats de "+s.n+" (matricule "+s.mat+") sont disponibles sur Virtual School : "+plink()+" — Code d’accès : "+((D.codes[s.i]||{}).c||"")+" ("+D.school+")";
+return `<div class="card"><h2 style="margin-top:0">Portail parents</h2><p class="hint">Les parents ouvrent ce lien, saisissent le matricule de leur enfant et son code, et voient uniquement les bulletins que vous avez publiés.</p>
+<div class="bar"><input readonly value="${esc(plink())}" onclick="this.select()" style="flex:1;min-width:220px"><button class="add" data-a="copy">Copier le lien</button></div>
+<p class="hint">Tant que l’application tourne sur votre ordinateur, ce lien ne fonctionne que chez vous. Il sera utilisable par tous après la mise en ligne.</p></div>
+<div class="card"><h2 style="margin-top:0">Publier les résultats</h2><div class="bar">${sel("cl",classes().map(c=>[c,c]))}${sel("p",L.periods.map(x=>[x.i,x.n]))}<button class="add" data-a="publish">📤 Publier aux parents</button></div>
+<p class="hint">${pubN} bulletin(s) sur ${S.length} déjà publié(s) pour cette période. Publier à nouveau met les résultats à jour.</p></div>
+<div class="card"><h2 style="margin-top:0">Codes d’accès et messages</h2><div class="scroll"><table><tr><th>Matricule</th><th>Élève</th><th>Code</th><th>Téléphone du parent</th><th></th></tr>
+${S.map(s=>{const c=D.codes[s.i]||{c:"",p:""};return`<tr><td>${esc(s.mat)}</td><td>${esc(s.n)}</td><td><b>${esc(c.c)}</b></td><td><input data-ph="${s.i}" value="${esc(c.p)}" placeholder="+227…" style="min-width:150px"></td><td><a class="btn" target="_blank" href="${esc(wa(c.p,msgOf(s)))}">💬 WhatsApp</a> <a class="btn" href="${esc(sms(c.p,msgOf(s)))}">✉️ SMS</a> <button data-a="regen" data-i="${s.i}">Nouveau code</button></td></tr>`}).join("")}</table></div>
+<p class="hint">Le numéro doit commencer par l’indicatif du pays (ex. +227…). Les boutons ouvrent WhatsApp ou SMS avec le message déjà écrit.</p></div>`}
+
+function vFees(){const S=D.students.filter(s=>s.cl==UI.cl),due=D.fees[UI.cl]||0,got=S.reduce((u,s)=>u+paidOf(s.i),0),nm=id=>(D.students.find(s=>s.i==id)||{}).n||"?",
+P=D.pay.filter(p=>S.some(s=>s.i==p.student_id)).slice(0,60),H=D.payh.filter(h=>S.some(s=>s.i==h.student_id)).slice(0,60);
+return `<div class="card"><h2 style="margin-top:0">Frais de scolarité</h2><p class="hint">Indiquez la monnaie et le montant annuel de chaque classe, puis enregistrez les paiements reçus.</p>
+<div class="g2"><div><label>Monnaie</label><input data-cur="1" value="${esc(D.cur)}"></div></div><h2>Montant annuel par classe</h2>
+${classes().map(c=>`<div class="row"><div style="flex:1">${esc(c)}</div><input type="number" data-fee="${esc(c)}" value="${D.fees[c]||0}" style="flex:1"></div>`).join("")||'<p class="hint">Ajoutez d’abord des élèves.</p>'}</div>
+${S.length?`<div class="card"><h2 style="margin-top:0">Paiements</h2><p class="hint">Un élève ne peut jamais payer plus que le montant dû : le système refuse tout dépassement. Chaque paiement reçoit un numéro de reçu, et toute modification ou annulation est enregistrée avec la date, l’heure, l’auteur et le motif.</p><div class="bar">${sel("cl",classes().map(c=>[c,c]))}</div>
+<div class="chips"><div><b>${money(S.length*due)}</b><small>Attendu</small></div><div><b>${money(got)}</b><small>Encaissé</small></div><div><b>${money(Math.max(0,S.length*due-got))}</b><small>Reste</small></div></div>
+<div class="scroll"><table><tr><th>Élève</th><th>Dû</th><th>Payé</th><th>Reste</th><th>État</th><th>Nouveau paiement</th><th></th></tr>
+${S.map(s=>{const pd=paidOf(s.i),bal=due-pd,st=due<=0?"":bal<=0?'<span class="tag2 st-ok">Soldé</span>':pd>0?'<span class="tag2 st-part">Partiel</span>':'<span class="tag2 st-due">Impayé</span>',off=due<=0||bal<=0;
+return`<tr><td>${esc(s.n)}</td><td>${money(due)}</td><td>${money(pd)}</td><td>${money(Math.max(0,bal))}</td><td>${st}</td><td><input type="number" id="pa${s.i}" placeholder="max ${Math.max(0,bal)}" max="${Math.max(0,bal)}" style="min-width:110px"${off?" disabled":""}></td><td><button class="add" data-a="pay" data-i="${s.i}"${off?" disabled":""}>Enregistrer</button>${bal>0&&due>0?` <a class="btn" target="_blank" href="${esc(wa((D.codes[s.i]||{}).p,"Bonjour, un solde de "+money(bal)+" reste à payer pour "+s.n+" ("+D.school+"). Merci."))}">💬 Rappel</a>`:""}</td></tr>`}).join("")}</table></div></div>
+<div class="card"><h2 style="margin-top:0">Paiements enregistrés</h2>${P.length?`<div class="scroll"><table><tr><th>Date et heure</th><th>Reçu</th><th>Élève</th><th>Montant</th><th>Enregistré par</th><th>État</th><th></th></tr>${P.map(p=>`<tr${p.voided?' style="opacity:.55"':""}><td>${esc(fmt(p.created_at))}</td><td>${esc(p.receipt||"–")}</td><td>${esc(nm(p.student_id))}</td><td>${p.voided?`<s>${money(p.amount)}</s>`:money(p.amount)}</td><td>${esc(p.by_name||"")}</td><td>${p.voided?'<span class="tag2 st-due">Annulé</span> '+esc(p.void_reason||""):p.edited?'<span class="tag2 st-part">Modifié</span>':'<span class="tag2 st-ok">Valide</span>'}</td><td>${p.voided?"":`<button data-a="editpay" data-i="${p.id}">Modifier</button> <button class="x" data-a="voidpay" data-i="${p.id}">Annuler</button>`}</td></tr>`).join("")}</table></div>`:'<p class="hint">Aucun paiement enregistré pour cette classe.</p>'}</div>
+<div class="card"><h2 style="margin-top:0">Historique des modifications de paiements</h2><p class="hint">Ce journal ne peut être ni modifié ni effacé.</p>${H.length?`<div class="scroll"><table><tr><th>Date et heure</th><th>Action</th><th>Élève</th><th>Montant</th><th>Motif</th><th>Par</th></tr>${H.map(h=>`<tr><td>${esc(fmt(h.at))}</td><td>${esc(h.action)}</td><td>${esc(nm(h.student_id))}</td><td>${h.old_amount!=null?money(h.old_amount)+" → ":""}${h.new_amount!=null?money(h.new_amount):"annulé"}</td><td>${esc(h.reason||"")}</td><td>${esc(h.by_name||"")}</td></tr>`).join("")}</table></div>`:'<p class="hint">Aucune modification.</p>'}</div>`:""}`}
+
+function comData(){const Lv=D.levels.find(l=>l.i==UI.cv)||D.levels[0];UI.cv=Lv.i;if(!Lv.periods.find(x=>x.i==UI.cp))UI.cp=Lv.periods[0]?Lv.periods[0].i:"";
+if(UI.cs&&!Lv.subjects.find(x=>x.i==UI.cs))UI.cs="";if(UI.ct&&!Lv.types.find(x=>x.i==UI.ct))UI.ct="";
+const cls=classes().filter(c=>LV(c).i==Lv.i),St=D.students.filter(s=>cls.includes(s.cl)),
+avg=q=>q.length?q.reduce((u,x)=>u+x,0)/q.length:null,
+sv=(s,x)=>UI.ct?avg(parse(D.notes[[UI.cp,s.i,x.i,UI.ct].join("|")],Lv.scale)):sAvg(Lv,UI.cp,s.i,x.i),
+val=s=>{if(!UI.cs)return gen(Lv,UI.cp,s.i).g;return sv(s,Lv.subjects.find(x=>x.i==UI.cs))},
+R=St.map(s=>({s,v:val(s),c:Lv.subjects.map(x=>sv(s,x))})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v);R.forEach(o=>o.r=1+R.filter(x=>x.v>o.v+1e-9).length);
+const su=Lv.subjects.find(x=>x.i==UI.cs),tp=Lv.types.find(x=>x.i==UI.ct),pr=Lv.periods.find(x=>x.i==UI.cp);
+return{Lv,cls,R,title:(su?su.n:"Moyenne générale")+(tp?" · "+tp.n:"")+(pr?" · "+pr.n:"")}}
+function vCom(){const{Lv,cls,R,title}=comData(),n=R.length,av=n?R.reduce((u,o)=>u+o.v,0)/n:null,sc=Lv.scale,ok=R.filter(o=>o.v>=Lv.pass).length,
+bins=[0,1,2,3,4].map(i=>R.filter(o=>{const r=o.v/sc*5;return i==4?r>=4:r>=i&&r<i+1}).length),mx=Math.max(1,...bins),
+per=cls.map(c=>{const q=R.filter(o=>o.s.cl==c);return{c,n:q.length,m:q.length?q.reduce((u,o)=>u+o.v,0)/q.length:null,t:q.length?Math.round(q.filter(o=>o.v>=Lv.pass).length/q.length*100):null,mx:q.length?q[0].v:null,mn:q.length?q[q.length-1].v:null}});
+return `<div class="card"><h2 style="margin-top:0">Devoir commun et statistiques</h2><p class="hint">Classement unique de tous les élèves des classes d’un même niveau. La note de chaque matière est affichée pour que chaque élève puisse vérifier et attester la sienne.</p>
+<div class="bar">${sel("cv",D.levels.map(l=>[l.i,l.n]))}${sel("cp",Lv.periods.map(x=>[x.i,x.n]))}${sel("cs",[["","Moyenne générale"],...Lv.subjects.map(x=>[x.i,x.n])])}${sel("ct",[["","Toutes les évaluations"],...Lv.types.map(x=>[x.i,x.n])])}</div>
+<div class="bar"><button class="add" data-a="print">🖨️ Imprimer</button><button data-a="csvc">⬇️ Export Excel (CSV)</button></div></div>
+<div class="card"><h2 style="margin-top:0">${esc(title)}</h2><div class="chips"><div><b>${n}</b><small>Élèves classés</small></div><div><b>${fx(Lv,av)}</b><small>Moyenne générale</small></div><div><b>${n?Math.round(ok/n*100)+" %":"–"}</b><small>Taux de réussite</small></div><div><b>${n?fx(Lv,R[0].v):"–"}</b><small>Meilleure note</small></div><div><b>${n?fx(Lv,R[n-1].v):"–"}</b><small>Plus faible</small></div></div>
+<h2>Répartition des notes</h2><div class="hist">${bins.map((b,i)=>`<div><i style="height:${Math.round(b/mx*100)}%"></i>${b}<br>${(i*sc/5).toFixed(0)}–${((i+1)*sc/5).toFixed(0)}</div>`).join("")}</div>
+<h2>Comparaison des classes</h2><div class="scroll"><table><tr><th>Classe</th><th>Effectif</th><th>Moyenne</th><th>Réussite</th><th>Meilleure</th><th>Plus faible</th></tr>${per.map(o=>`<tr><td>${esc(o.c)}</td><td>${o.n}</td><td>${fx(Lv,o.m)}</td><td>${o.t==null?"–":o.t+" %"}</td><td>${fx(Lv,o.mx)}</td><td>${fx(Lv,o.mn)}</td></tr>`).join("")}</table></div>
+<h2>Classement général avec les notes de chaque matière</h2><div class="scroll"><table><tr><th>Rang</th><th>Matricule</th><th>Élève</th><th>Classe</th>${Lv.subjects.map(x=>`<th>${esc(x.n)}</th>`).join("")}<th>Résultat</th></tr>${R.map(o=>`<tr><td>${o.r}</td><td>${esc(o.s.mat)}</td><td>${esc(o.s.n)}</td><td>${esc(o.s.cl)}</td>${o.c.map(v=>`<td>${fx(Lv,v)}</td>`).join("")}<td><b>${fx(Lv,o.v)}</b></td></tr>`).join("")}</table></div></div>`}
+
+function renderParent(){const root=document.getElementById("app");
+if(!PV.res){root.innerHTML=`<main><div class="login">${HERO}<div class="card"><h2 style="margin-top:0">Espace parents</h2><p class="hint">Saisissez le matricule de votre enfant et le code reçu de l’école.</p><label>Matricule</label><input id="pm" placeholder="M0001" autocomplete="off"><label style="margin-top:8px">Code d’accès</label><input id="pc" inputmode="numeric" autocomplete="off"><div id="msg" class="ko" style="margin-top:6px"></div><button class="add" data-a="pview" style="width:100%;margin-top:10px">Consulter</button></div></div></main>`;return}
+const R=PV.res,sc=R.school,br=sc.brand||{},B=mergeBs(sc.bulletin||{}),rs=R.results||[],fe=R.fees,bal=fe.due-fe.paid,mn=v=>new Intl.NumberFormat("fr-FR").format(Math.round(v))+" "+(sc.cur||"FCFA");
+document.documentElement.style.setProperty("--ac",/^#[0-9a-f]{6}$/i.test(br.color||"")?br.color:"#1685D4");
+if(!rs.find(x=>x.period==PV.sel))PV.sel=rs.length?rs[rs.length-1].period:"";
+const cur=rs.find(x=>x.period==PV.sel);
+root.innerHTML=`<header class="np top"><div class="in"><div class="brand">${okLogo(br.logo)?`<img src="${esc(okLogo(br.logo))}" alt="">`:`<div class="hmark">${VSMARK}</div>`}<div><h1>${esc(sc.name)}</h1><span class="tag">ESPACE PARENTS</span></div></div><button data-a="pout">Quitter</button></div></header><main>
+<div class="card np"><h2 style="margin-top:0">${esc(R.student.n)}</h2><p class="hint">Classe ${esc(R.student.cl)} · Matricule ${esc(R.student.mat)}</p><div class="chips"><div><b>${R.abs.total} (${R.abs.justified} justifiée${R.abs.justified>1?"s":""})</b><small>Absences</small></div><div><b>${R.abs.late}</b><small>Retards</small></div>${fe.due>0?`<div><b>${bal>0?mn(bal):"Soldé"}</b><small>Frais de scolarité</small></div>`:""}</div></div>
+${cur?`<div class="bar np"><select data-pp="1">${rs.map(x=>`<option value="${esc(x.period)}"${x.period==PV.sel?" selected":""}>${esc(x.data.p)}</option>`).join("")}</select><button class="add" data-a="print">🖨️ Imprimer / PDF</button></div>${sheetFrom(cur.data,B,br,sc.name)}`:'<div class="card"><p class="hint">Aucun bulletin n’a encore été publié pour votre enfant.</p></div>'}</main>`}
+async function parentClick(d){
+if(d.a=="pview"){const r=await sb.rpc("parent_view",{p_portal:PQ,p_mat:val("pm"),p_code:val("pc")});
+if(r.error||!r.data||r.data.error){const m=document.getElementById("msg");if(m)m.textContent=(r.data&&r.data.error)||"Connexion impossible. Réessayez.";return}
+PV.res=r.data;renderParent();window.scrollTo(0,0);return}
+if(d.a=="pout"){PV.res=null;renderParent();return}
+if(d.a=="print")window.print()}
+function billCard(){const b=BILL,pr=b.prices||{},cur=pr.currency||"FCFA",until=[b.trial_end,b.paid_until].filter(Boolean).map(x=>new Date(x)).sort((x,y)=>y-x)[0],days=Math.ceil((until-new Date())/864e5),paid=b.paid_until&&new Date(b.paid_until)>new Date();
+return `<div class="card"><h2 style="margin-top:0">Abonnement</h2>
+<p>${b.suspended?'<span class="tag2 st-due">Compte suspendu</span> Contactez Virtual School.':b.active?`<span class="tag2 st-ok">${paid?"Abonnement actif":"Essai gratuit"}</span> ${days} jour(s) restant(s), jusqu’au ${esc(fmt(until))}`:'<span class="tag2 st-due">Accès expiré</span> Pour continuer à utiliser Virtual School, abonnez-vous ci-dessous.'}</p>
+<div class="chips"><div><b>${esc(pr.price_month||"–")} ${esc(cur)}</b><small>par mois</small></div><div><b>${esc(pr.price_year||"–")} ${esc(cur)}</b><small>par an</small></div></div>
+<p class="hint" style="white-space:pre-line">${esc(pr.instructions||"")}</p></div>
+${b.role=="admin"?`<div class="card"><h2 style="margin-top:0">Déclarer mon paiement</h2><p class="hint">Après avoir payé, indiquez la référence de la transaction. Votre accès est prolongé dès que le paiement est vérifié. Une même référence ne peut servir qu’une seule fois.</p>
+<div class="g2"><div><label>Moyen de paiement</label><select id="bm"><option>NITA</option><option>AMANA</option><option>Wave</option><option>Banque</option><option>Autre</option></select></div>
+<div><label>Durée</label><select id="bd"><option value="1">1 mois</option><option value="3">3 mois</option><option value="6">6 mois</option><option value="12">12 mois (1 an)</option></select></div>
+<div><label>Montant payé (${esc(cur)})</label><input id="ba" type="number"></div><div><label>Référence de la transaction</label><input id="br" autocomplete="off"></div>
+<div><label>Nom ou numéro de l’expéditeur</label><input id="bp"></div><div><label>Capture du reçu (facultatif)</label><input type="file" accept="image/*" data-proof="1"></div></div>
+<div id="bmsg" class="ko" style="margin-top:6px"></div><button class="add" data-a="billsend" style="margin-top:8px">Envoyer ma déclaration</button></div>
+<div class="card"><h2 style="margin-top:0">Mes déclarations</h2>${b.requests.length?`<div class="scroll"><table><tr><th>Date</th><th>Moyen</th><th>Référence</th><th>Montant</th><th>Durée</th><th>État</th></tr>${b.requests.map(r=>`<tr><td>${esc(fmt(r.at))}</td><td>${esc(r.method)}</td><td>${esc(r.reference)}</td><td>${esc(r.amount)}</td><td>${r.months} mois</td><td><span class="tag2 ${r.status=="validée"?"st-ok":r.status=="refusée"?"st-due":"st-part"}">${esc(r.status)}</span> ${esc(r.note||"")}</td></tr>`).join("")}</table></div>`:'<p class="hint">Aucune déclaration pour le moment.</p>'}</div>`:'<div class="card"><p class="hint">Seul l’administrateur de l’établissement peut gérer l’abonnement.</p></div>'}`}
+const billTab=()=>billCard();
+
+function vSug(){const kn=k=>k=="modele"?"Modèle de bulletin":k=="amelioration"?"Amélioration":"Autre";
+return `<div class="card"><h2 style="margin-top:0">Suggestions et modèles de bulletin</h2><p class="hint">Le modèle de bulletin de l’application ne vous convient pas ? Envoyez une image ou une description de celui que vous souhaitez, ou proposez une amélioration. L’équipe Virtual School vous répond ici.</p>
+<div class="g2"><div><label>Type</label><select id="sug_k"><option value="modele">Proposer un modèle de bulletin</option><option value="amelioration">Suggestion d’amélioration</option><option value="autre">Autre demande</option></select></div><div><label>Titre</label><input id="sug_t"></div></div>
+<label style="margin-top:8px">Description (colonnes, en-tête, mentions, couleurs souhaitées…)</label><textarea id="sug_b" rows="5"></textarea>
+<label style="margin-top:8px">Image ou photo du modèle souhaité (facultatif)</label><input type="file" accept="image/*" data-sfile="1">
+<div id="smsg" class="ko" style="margin-top:6px"></div><button class="add" data-a="sugsend" style="margin-top:8px">Envoyer</button></div>
+<div class="card"><h2 style="margin-top:0">Mes envois</h2>${SUG.length?SUG.map(g=>`<div style="border-top:1px solid var(--bd);padding:10px 0"><b>${esc(g.title)}</b> <span class="tag2 ${g.status=="traité"?"st-ok":"st-part"}">${esc(g.status)}</span><div class="hint">${esc(fmt(g.at))} · ${kn(g.kind)}</div><div style="white-space:pre-line">${esc(g.body)}</div>${g.reply?`<div class="card" style="margin:8px 0 0;background:var(--ac2)"><small>Réponse de Virtual School</small><div style="white-space:pre-line">${esc(g.reply)}</div></div>`:""}</div>`).join(""):'<p class="hint">Aucun envoi pour le moment.</p>'}</div>`}
+
+function vOwn(){if(!OW)return'<div class="card"><p class="hint">Chargement…</p></div>';const st=OW.settings||{},kn=k=>k=="modele"?"Modèle de bulletin":k=="amelioration"?"Amélioration":"Autre",pend=OW.billing.filter(b=>b.status=="en attente");
+const fl=(k,id)=>OWF[id]?`<div><img src="${esc(OWF[id])}" alt="" style="max-width:100%;max-height:360px;border-radius:10px;margin-top:6px"></div>`:`<button data-a="ownfile" data-k="${k}" data-i="${id}">Voir l’image</button>`;
+return `<div class="card"><h2 style="margin-top:0">Espace propriétaire</h2><div class="bar"><button data-a="ownref">Actualiser</button></div>
+<div class="chips"><div><b>${OW.schools.length}</b><small>Écoles</small></div><div><b>${OW.schools.filter(s=>s.active).length}</b><small>Actives</small></div><div><b>${pend.length}</b><small>Paiements à vérifier</small></div><div><b>${OW.suggestions.filter(g=>g.status=="nouveau").length}</b><small>Suggestions nouvelles</small></div></div></div>
+<div class="card"><h2 style="margin-top:0">Paiements d’abonnement à vérifier</h2><p class="hint">Vérifiez d’abord sur votre compte (NITA, AMANA, Wave, banque) que l’argent est bien arrivé avec cette référence.</p>${pend.length?pend.map(b=>`<div style="border-top:1px solid var(--bd);padding:10px 0"><b>${esc(b.school)}</b> · ${esc(b.method)} · réf. <b>${esc(b.reference)}</b><div class="hint">${esc(fmt(b.at))} · ${esc(b.amount)} pour ${b.months} mois · expéditeur : ${esc(b.payer||"–")} · déclaré par ${esc(b.by||"")}</div>${b.has_file?fl("billing",b.id):""}<div class="bar" style="margin-top:8px"><button class="add" data-a="ownbill" data-i="${b.id}" data-k="1">✅ Valider (+${b.months} mois)</button><button class="x" data-a="ownbill" data-i="${b.id}" data-k="0">Refuser</button></div></div>`).join(""):'<p class="hint">Aucun paiement en attente.</p>'}</div>
+<div class="card"><h2 style="margin-top:0">Écoles</h2><div class="scroll"><table><tr><th>École</th><th>Administrateur</th><th>Téléphone</th><th>Élèves</th><th>Essai jusqu’au</th><th>Payé jusqu’au</th><th>État</th><th></th></tr>${OW.schools.map(o=>`<tr><td>${esc(o.name)}</td><td>${esc(o.admin||"")}</td><td>${esc(o.phone||"")}</td><td>${o.students}</td><td>${esc(fmt(o.trial_end))}</td><td>${o.paid_until?esc(fmt(o.paid_until)):"–"}</td><td>${o.suspended?'<span class="tag2 st-due">Suspendue</span>':o.active?'<span class="tag2 st-ok">Active</span>':'<span class="tag2 st-part">Expirée</span>'}</td><td><button data-a="owngrant" data-i="${o.id}">+1 mois offert</button> <button class="${o.suspended?"add":"x"}" data-a="ownsusp" data-i="${o.id}" data-k="${o.suspended?0:1}">${o.suspended?"Réactiver":"Suspendre"}</button></td></tr>`).join("")}</table></div></div>
+<div class="card"><h2 style="margin-top:0">Suggestions des écoles</h2>${OW.suggestions.length?OW.suggestions.map(g=>`<div style="border-top:1px solid var(--bd);padding:10px 0"><b>${esc(g.title)}</b> <span class="tag2 ${g.status=="traité"?"st-ok":"st-part"}">${esc(g.status)}</span><div class="hint">${esc(g.school)} · ${esc(g.by||"")} · ${esc(fmt(g.at))} · ${kn(g.kind)}</div><div style="white-space:pre-line">${esc(g.body)}</div>${g.has_file?fl("sug",g.id):""}<textarea id="or_${g.id}" rows="2" placeholder="Votre réponse…" style="margin-top:8px">${esc(g.reply||"")}</textarea><button class="add" data-a="ownreply" data-i="${g.id}" style="margin-top:6px">Répondre et marquer traité</button></div>`).join(""):'<p class="hint">Aucune suggestion.</p>'}</div>
+<div class="card"><h2 style="margin-top:0">Tarifs et instructions de paiement</h2><div class="g2"><div><label>Prix par mois</label><input id="os_price_month" type="number" value="${esc(st.price_month||"")}"></div><div><label>Prix par an</label><input id="os_price_year" type="number" value="${esc(st.price_year||"")}"></div><div><label>Monnaie</label><input id="os_currency" value="${esc(st.currency||"FCFA")}"></div></div>
+<label style="margin-top:8px">Instructions affichées aux écoles (numéros NITA, AMANA, Wave, coordonnées bancaires…)</label><textarea id="os_instructions" rows="5">${esc(st.instructions||"")}</textarea><button class="add" data-a="ownset" style="margin-top:8px">Enregistrer</button></div>`}
+
+function vSec(){return `<div class="card"><h2 style="margin-top:0">Mon mot de passe</h2><div class="g2"><div><label>Nouveau mot de passe (8 caractères minimum)</label><input id="nc1" type="password"></div><div><label>Confirmer</label><input id="nc2" type="password"></div></div><button class="add" data-a="chpw" style="margin-top:8px">Changer le mot de passe</button></div>
+<div class="card"><h2 style="margin-top:0">Double authentification</h2>${MFS?'<p class="ok">✅ Activée : un code de votre téléphone est demandé à chaque connexion de l’administrateur.</p><button class="x" data-a="mfaoff">Désactiver</button>':MFE?`<p class="hint">1. Installez une application d’authentification (Google Authenticator, Microsoft Authenticator…). 2. Scannez ce code. 3. Saisissez le code à 6 chiffres affiché.</p><img src="${esc(MFE.qr)}" alt="" style="width:170px;height:170px;background:#fff;border-radius:10px"><p class="hint">Code manuel : <b>${esc(MFE.secret)}</b></p><div class="bar"><input id="mfc" inputmode="numeric" placeholder="123456" style="max-width:160px"><button class="add" data-a="mfaconf">Confirmer</button></div>`:'<p class="hint">Fortement recommandée : même si quelqu’un découvre votre mot de passe, il ne pourra pas se connecter sans votre téléphone. Une fois activée, elle est aussi exigée par la base de données pour toutes les actions d’administration.</p><button class="add" data-a="mfaon">Activer la double authentification</button>'}</div>
+<div class="card"><h2 style="margin-top:0">Intégrité du journal</h2><p class="hint">Chaque action est enregistrée avec sa date, son heure et son auteur, puis chaînée cryptographiquement à la précédente. Cette vérification détecte toute tentative de modification ou de suppression.</p><button class="add" data-a="verify">Vérifier l’intégrité du journal</button></div>
+<div class="card"><h2 style="margin-top:0">Journal de sécurité (100 dernières actions)</h2>${D.log.map(l=>`<div class="hint" style="margin:0 0 4px">${esc(l.t)} · <b>${esc(l.w)}</b> · ${esc(l.k)}${l.o||l.v?" : « "+esc(l.o)+" » → « "+esc(l.v)+" »":""}</div>`).join("")||'<p class="hint">Journal vide.</p>'}</div>`}
+
+function render(){if(PQ){renderParent();return}const root=document.getElementById("app");applyBrand();
+if(!PR){root.innerHTML=`<main>${vAuth()}</main>`;return}
+if(!PR.approved){root.innerHTML=`<main>${vPending()}</main>`;return}
+if(BILL&&!BILL.active){root.innerHTML=`<header class="np top"><div class="in"><div class="brand"><div class="hmark">${VSMARK}</div><div><h1>${esc(BILL.name)}</h1><span class="tag">VIRTUAL SCHOOL</span></div></div><div class="bar" style="margin:0"><button data-a="refresh">Actualiser</button><button data-a="logout">Déconnexion</button></div></div></header><main>${billCard()}</main>`;return}
+ensure();const np=D.req.filter(r=>r.s=="en attente").length+(adm()?D.profs.filter(p=>!p.ok).length:0);
+const tabs=adm()?[["rules","Règles"],["stud","Élèves"],["profs","Professeurs"],["notes","Notes"],["abs","Absences"],["req","Demandes"+(np?" ("+np+")":"")],["bull","Bulletins"],["com","Devoir commun"],["par","Parents"],["fees","Frais"],["bs","Modèle du bulletin"],["sug","Suggestions"],["bill","Abonnement"],["sec","Sécurité"],...(BILL&&BILL.owner?[["own","Propriétaire"]]:[])]:[["notes","Notes"],["abs","Absences"],["bull","Ma classe"]];
+if(!tabs.find(t=>t[0]==UI.tab)&&!((UI.tab=="sheet"||UI.tab=="sheets")&&adm()))UI.tab=tabs[0][0];
+const until=BILL?[BILL.trial_end,BILL.paid_until].filter(Boolean).map(x=>new Date(x)).sort((x,y)=>y-x)[0]:null,dl=until?Math.ceil((until-new Date())/864e5):99,pd=BILL&&BILL.paid_until&&new Date(BILL.paid_until)>new Date(),
+warn=adm()&&BILL&&dl<=14&&UI.tab!="bill"?`<div class="warn np"><span>${pd?"Votre abonnement expire dans "+dl+" jour(s).":"Essai gratuit : "+dl+" jour(s) restant(s)."}</span><button class="add" data-a="tab" data-i="bill">S’abonner</button></div>`:"";
+const V={rules:vRules,stud:vStud,profs:vProfs,notes:vNotes,req:vReq,bull:vBull,sheet:vSheet,sheets:vSheets,bs:vBs,abs:vAbs,com:vCom,par:vPar,fees:vFees,sec:vSec,sug:vSug,bill:billTab,own:vOwn}[UI.tab];
+root.innerHTML=`<header class="np top"><div class="in"><div class="brand">${LG()?`<img src="${esc(LG())}" alt="">`:`<div class="hmark">${VSMARK}</div>`}<div><h1 id="hs">${esc(D.school)}</h1><span class="tag">VIRTUAL SCHOOL</span></div></div><div class="bar" style="margin:0"><span class="hint" style="margin:0">${esc(PR.full_name)}</span><button data-a="refresh">Actualiser</button><button data-a="logout">Déconnexion</button></div></div></header>${warn}
+<nav class="np">${tabs.map(([k,l])=>`<button data-a="tab" data-i="${k}" class="${UI.tab==k?"on":""}">${l}</button>`).join("")}</nav><main>${V()}</main>`}
+
+/* ---------- Événements ---------- */
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const t=e.target;
+if(PQ){if(t.id=="pm"||t.id=="pc"){const b=document.querySelector("[data-a=pview]");if(b)b.click()}return}
+if(!PR&&(t.id=="pw"||t.id=="em"||t.id=="mc")){const bt=document.querySelector("[data-a=login],[data-a=signup],[data-a=forgot],[data-a=setpw],[data-a=mfaok]");if(bt)bt.click();return}
+if(t.dataset.n!==undefined){e.preventDefault();const a=[...document.querySelectorAll("[data-n]:not([disabled])")],k=a.indexOf(t);if(a[k+1])a[k+1].focus();else t.blur()}});
+
+document.addEventListener("change",async e=>{const t=e.target,d=t.dataset;
+if(PQ){if(d.pp){PV.sel=t.value;renderParent()}return}
+if(d.u){UI[d.u]=t.value;render();return}
+if(d.day!==undefined){UI.day=t.value;render();return}
+if(!PR||!PR.approved)return;
+try{
+if(d.n!==undefined){const r=await setNote(d.n,t.value);
+if(r=="ok"||r=="same")return;
+if(r=="req"){alert("Cette note existe déjà : votre demande a été envoyée à l’administration.");await loadAll()}
+if(r=="bad")alert("Note invalide : utilisez des nombres de 0 à "+LV(UI.cl).scale+".");
+render();return}
+if(!adm())return;
+if(d.just){ck(await sb.rpc("set_absence",{p_id:d.just,p_justified:t.checked,p_delete:false}));await loadAbs();return}
+if(d.ph){const v=t.value.trim();ck(await sb.from("students").update({phone:v}).eq("id",d.ph));if(D.codes[d.ph])D.codes[d.ph].p=v;return}
+if(d.cur!==undefined){D.cur=t.value.trim()||"FCFA";await saveCfg();return}
+if(d.fee!==undefined){D.fees[d.fee]=parseFloat(t.value)||0;await saveCfg();render();return}
+if(d.proof!==undefined){PROOF=await fileToData(t.files[0],1000,.75);return}
+if(d.sfile!==undefined){SFILE=await fileToData(t.files[0],1200,.8);return}
+if(d.bs){const ks=d.bs.split("."),last=ks.pop(),o=ks.reduce((q,k)=>q[k],D.bs);o[last]=t.type=="checkbox"?t.checked:t.value;await saveCfg();render();return}
+if(d.logo!==undefined){if(t.files[0])await setLogo(t.files[0]);return}
+if(d.brand){D.brand[d.brand]=t.value;await saveCfg();applyBrand();return}
+if(d.cm!==undefined){D.classMap[d.cm]=t.value;await saveCfg();render();return}
+if(d.ps){const p=D.profs.find(x=>x.i==d.ps),k=p.subs.indexOf(t.value);
+if(t.checked&&k<0)p.subs.push(t.value);if(!t.checked&&k>=0)p.subs.splice(k,1);p.classes=profCl(p.subs);
+ck(await sb.from("profiles").update({classes:p.classes,subs:p.subs}).eq("id",p.i));return}
+const v=t.type=="number"?parseFloat(t.value)||0:t.value;
+if(d.l){const o=CL()[d.l].find(x=>x.i==d.i);if(o)o[d.f]=v}else if(d.f=="school")D.school=v;else if(d.f)CL()[d.f]=v;else return;
+await saveCfg();
+if(d.f=="school")document.getElementById("hs").textContent=v;
+if(d.f=="n"&&!d.l)render();
+if(d.l=="types"){const[w,tx]=twS(CL()),el=document.getElementById("tw");if(el){el.textContent=tx;el.className=w==100?"ok":"ko"}}
+}catch(err){alert(err.message||err)}});
+
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const d=b.dataset;
+if(PQ){await parentClick(d);return}
+if(d.a=="mode"){UI.mode=d.i;render();return}
+if(d.a=="forgot"){await doForgot();return}
+if(d.a=="mfaok"){await doMfa();return}
+if(d.a=="setpw"){await doSetPw();return}
+if(d.a=="login"){await doLogin();return}
+if(d.a=="signup"){await doSignup();return}
+if(d.a=="logout"){await sb.auth.signOut();PR=null;render();return}
+if(d.a=="refresh"){await reload();return}
+if(!PR||!PR.approved)return;
+if(!["tab","absent"].includes(d.a)&&!adm())return;
+try{switch(d.a){
+case"tab":UI.tab=d.i;if(d.i=="sug")await loadSug();if(d.i=="bill"||d.i=="sec")BILL=ck(await sb.rpc("billing_status")).data;if(d.i=="own")await loadOwner();if(d.i=="sec")await loadMfa();break;
+case"add":CL()[d.l].push(d.l=="types"?{i:nid(),n:"Nouveau",w:0}:d.l=="subjects"?{i:nid(),n:"Nouvelle matière",c:1}:d.l=="periods"?{i:nid(),n:"Période",w:1,lock:false}:{i:nid(),n:"Mention",m:0});await saveCfg();break;
+case"del":CL()[d.l]=CL()[d.l].filter(x=>x.i!=d.i);await saveCfg();break;
+case"lock":{const p=CL().periods.find(x=>x.i==d.i);p.lock=!p.lock;await saveCfg();break}
+case"newlv":{const L=mkLevel(TPL[+d.i],"Niveau "+(D.levels.length+1));D.levels.push(L);UI.lv=L.i;await saveCfg();break}
+case"dup":{const L=dupLevel(CL());D.levels.push(L);UI.lv=L.i;await saveCfg();break}
+case"dellv":{const L=CL();
+if(D.levels.length<2){alert("Il faut au moins un niveau.");return}
+if(classes().some(c=>LV(c).i==L.i)){alert("Des classes utilisent ce niveau. Changez d’abord leur niveau dans l’onglet Élèves.");return}
+if(!confirm("Supprimer ce niveau ?"))return;D.levels=D.levels.filter(l=>l.i!=L.i);UI.lv=D.levels[0].i;await saveCfg();break}
+case"rmlogo":D.brand.logo="";await saveCfg();break;
+case"addst":{const cl=val("bcl").trim().replace(/\|/g,"-"),L=val("bulk").split("\n").map(x=>x.trim()).filter(Boolean);
+if(!cl||!L.length){alert("Indiquez la classe et au moins un nom.");return}
+if(!D.classMap[cl]){D.classMap[cl]=val("blv");await saveCfg()}
+ck(await sb.rpc("add_students",{p_cl:cl,p_names:L}));UI.cl=cl;await loadAll();break}
+case"delst":if(!confirm("Supprimer cet élève ?"))return;ck(await sb.from("students").delete().eq("id",d.i));await loadAll();break;
+case"approve":ck(await sb.from("profiles").update({approved:true}).eq("id",d.i));await loadAll();break;
+case"delprof":if(!confirm("Retirer ce professeur ?"))return;ck(await sb.from("profiles").delete().eq("id",d.i));await loadAll();break;
+case"ok":case"no":ck(await sb.rpc("resolve_request",{p_id:d.i,p_ok:d.a=="ok"}));await loadAll();break;
+case"sheet":UI.st=d.i;UI.tab="sheet";break;
+case"sheets":UI.tab="sheets";break;
+case"absent":ck(await sb.rpc("add_absence",{p_student:d.i,p_day:UI.day||today(),p_kind:d.k,p_note:""}));await loadAbs();break;
+case"delabs":if(!confirm("Supprimer cet enregistrement ?"))return;ck(await sb.rpc("set_absence",{p_id:d.i,p_justified:false,p_delete:true}));await loadAbs();break;
+case"copy":try{await navigator.clipboard.writeText(plink());alert("Lien copié.")}catch{alert("Copiez le lien manuellement.")}return;
+case"regen":{if(!confirm("Remplacer le code de cet élève ? L’ancien ne fonctionnera plus."))return;const r=ck(await sb.rpc("regen_code",{p_student:d.i}));if(D.codes[d.i])D.codes[d.i].c=r.data;break}
+case"publish":{const L=LV(UI.cl),p=L.periods.find(x=>x.i==UI.p);if(!p)return;
+const rows=D.students.filter(x=>x.cl==UI.cl).map(x=>({student:x.i,period:p.i,data:bdata(x,L,p)}));
+const r=ck(await sb.rpc("publish_results",{p_rows:rows}));alert(r.data+" bulletin(s) publié(s) pour les parents.");await loadAll();break}
+case"pay":{const el=document.getElementById("pa"+d.i),v=parseFloat((el.value||"").replace(",",".")),due=D.fees[(D.students.find(x=>x.i==d.i)||{}).cl]||0,bal=due-paidOf(d.i);
+if(!(v>0)){alert("Montant invalide.");return}
+if(v>bal){alert("Paiement refusé : le montant dépasse ce qui reste à payer ("+money(bal)+").");return}
+ck(await sb.rpc("add_payment",{p_student:d.i,p_amount:v,p_note:""}));await loadPay();break}
+case"editpay":{const p=D.pay.find(x=>x.id==d.i);if(!p)return;
+const v=parseFloat((prompt("Nouveau montant ("+D.cur+") :",p.amount)||"").replace(",","."));if(!(v>0))return;
+const why=(prompt("Motif de la modification (obligatoire) :")||"").trim();if(why.length<5){alert("Le motif est obligatoire (5 caractères minimum).");return}
+ck(await sb.rpc("edit_payment",{p_id:d.i,p_amount:v,p_note:p.note||"",p_reason:why}));await loadPay();break}
+case"voidpay":{const why=(prompt("Motif de l’annulation (obligatoire) :")||"").trim();if(why.length<5){alert("Le motif est obligatoire (5 caractères minimum).");return}
+if(!confirm("Annuler ce paiement ? Il restera visible dans l’historique."))return;ck(await sb.rpc("void_payment",{p_id:d.i,p_reason:why}));await loadPay();break}
+case"billsend":{const amt=parseFloat(val("ba")),ref=val("br").trim();if(!(amt>0)||ref.length<4){bmsg("Indiquez le montant et la référence de la transaction.");return}
+const r=await sb.rpc("submit_billing",{p_method:val("bm"),p_reference:ref,p_amount:amt,p_months:+val("bd"),p_payer:val("bp").trim(),p_proof:PROOF||null});
+if(r.error){bmsg(r.error.message);return}PROOF="";BILL=ck(await sb.rpc("billing_status")).data;alert("Déclaration envoyée. Votre accès sera prolongé dès la vérification du paiement.");break}
+case"sugsend":{const t=val("sug_t").trim(),b=val("sug_b").trim();if(t.length<3||b.length<10){const m=document.getElementById("smsg");if(m)m.textContent="Indiquez un titre et une description (10 caractères minimum).";return}
+ck(await sb.rpc("send_suggestion",{p_kind:val("sug_k"),p_title:t,p_body:b,p_file:SFILE||null}));SFILE="";await loadSug();alert("Merci ! Votre message a été envoyé.");break}
+case"verify":{const r=ck(await sb.rpc("verify_audit")).data;alert(r.ok?"✅ Journal intact : "+r.checked+" enregistrement(s) vérifié(s).":"⚠️ ALERTE : le journal a été altéré (enregistrement n° "+r.broken_at+"). Contactez le support.");return}
+case"mfaon":{const r=ck(await sb.auth.mfa.enroll({factorType:"totp",friendlyName:"VS "+Date.now()}));MFE={id:r.data.id,qr:r.data.totp.qr_code,secret:r.data.totp.secret};break}
+case"mfaconf":{const ch=ck(await sb.auth.mfa.challenge({factorId:MFE.id}));ck(await sb.auth.mfa.verify({factorId:MFE.id,challengeId:ch.data.id,code:val("mfc").trim()}));MFE=null;MFS=true;alert("Double authentification activée.");break}
+case"mfaoff":{if(!confirm("Désactiver la double authentification ?"))return;const f=ck(await sb.auth.mfa.listFactors());for(const x of (f.data.totp||[]))ck(await sb.auth.mfa.unenroll({factorId:x.id}));MFS=false;break}
+case"ownref":await loadOwner();break;
+case"ownbill":{const note=prompt("Note (facultatif) :")||"";ck(await sb.rpc("owner_decide_billing",{p_id:d.i,p_ok:d.k=="1",p_note:note}));await loadOwner();break}
+case"ownsusp":ck(await sb.rpc("owner_set_school",{p_id:d.i,p_suspended:d.k=="1"}));await loadOwner();break;
+case"owngrant":if(!confirm("Offrir 1 mois à cette école ?"))return;ck(await sb.rpc("owner_grant",{p_id:d.i,p_months:1}));await loadOwner();break;
+case"ownreply":ck(await sb.rpc("owner_reply",{p_id:d.i,p_status:"traité",p_reply:val("or_"+d.i).trim()}));await loadOwner();break;
+case"ownset":for(const k of ["price_month","price_year","currency","instructions"])ck(await sb.rpc("owner_set_setting",{p_key:k,p_value:val("os_"+k)}));alert("Enregistré.");await loadOwner();break;
+case"ownfile":OWF[d.i]=ck(await sb.rpc("owner_file",{p_kind:d.k,p_id:d.i})).data||"";break;
+case"csvc":{const{Lv,R,title}=comData(),q=v=>'"'+String(v).replace(/"/g,'""')+'"',
+csv="\ufeff"+[["Rang","Matricule","Nom","Classe",...Lv.subjects.map(x=>x.n),"Résultat"],...R.map(o=>[o.r,o.s.mat,o.s.n,o.s.cl,...o.c.map(v=>fx(Lv,v)),fx(Lv,o.v)])].map(r=>r.map(q).join(";")).join("\r\n"),a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="devoir-commun-"+title.replace(/[^\w]+/g,"-")+".csv";a.click();return}
+case"csv":{const L=LV(UI.cl),p=L.periods.find(x=>x.i==UI.p),R=D.students.filter(x=>x.cl==UI.cl).map(x=>({s:x,...gen(L,UI.p,x.i)})).sort((a,b)=>(b.g??-1)-(a.g??-1)),q=v=>'"'+String(v).replace(/"/g,'""')+'"',
+rows=R.map(o=>{const rk=rankOf(L,UI.p,o.s);return[rk?rk.r:"",o.s.mat,o.s.n,...L.subjects.map(x=>fx(L,o.subs[x.i])),fx(L,o.g),mention(L,o.g)]}),
+csv="\ufeff"+[["Rang","Matricule","Nom",...L.subjects.map(x=>x.n),"Moyenne","Mention"],...rows].map(r=>r.map(q).join(";")).join("\r\n"),a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="resultats-"+UI.cl+"-"+(p?p.n:"")+".csv";a.click();return}
+case"print":window.print();return;
+case"chpw":{const n=val("nc1");if(n.length<8||n!==val("nc2")){alert("8 caractères minimum, identiques dans les deux cases.");return}
+ck(await sb.auth.updateUser({password:n}));alert("Mot de passe modifié.");break}}
+}catch(err){alert(err.message||err);return}
+render()});
+
+(async()=>{if(PQ){render();return}if(REC){UI.mode="recover";render();return}const{data:{session}}=await sb.auth.getSession();if(session)await afterLogin();else render()})();
+</script></body></html>
