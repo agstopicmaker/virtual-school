@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agstopicmaker.github.io/virtual-school/sitemap.xml

@@ -2,7 +2,18 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co ws://127.0.0.1:* ws://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Virtual School</title>
+<title>Virtual School — Notes et bulletins pour les écoles</title>
+<meta name="description" content="Virtual School : notes, bulletins, absences, frais de scolarité et portail parents pour les établissements scolaires. 30 jours d’essai gratuit.">
+<meta name="theme-color" content="#10243A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Virtual School">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Virtual School — Notes et bulletins pour les écoles">
+<meta property="og:description" content="Notes, bulletins, absences, frais de scolarité et portail parents. 30 jours d’essai gratuit.">
+<meta property="og:image" content="https://agstopicmaker.github.io/virtual-school/icon-512.png">
 <style>
 :root{--bg:#f3f4fa;--card:#fff;--tx:#161a2b;--mut:#6a7089;--bd:#e4e6f1;--ac:#1685D4;--ac2:color-mix(in srgb,var(--ac) 11%,var(--card));--bad:#c0392b;--sh:0 1px 2px rgba(20,24,60,.05),0 10px 30px rgba(20,24,60,.07)}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1120;--card:#171b2f;--tx:#eceefb;--mut:#9aa0bd;--bd:#282d49;--bad:#ff9e92;--sh:none}}
@@ -104,6 +115,9 @@ const CFG=window.APP_CONFIG||{};
 if(!CFG.url||CFG.url.includes("VOTRE")){document.getElementById("app").innerHTML='<main><div class="card login"><h1>Configuration manquante</h1><p class="hint">Ouvrez le fichier config.js et collez-y l’adresse et la clé publique de votre projet Supabase.</p></div></main>';throw new Error("config")}
 let REC=/type=recovery/.test(location.hash);
 const PQ=new URLSearchParams(location.search).get("parent");
+if(PQ){const m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m)}
+let INST=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();INST=e;if(typeof PR!=="undefined"&&PR)render()});
+if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 let inflight=0,slow=false,slowT=null;
 const NETI='<svg class="ic spin" style="width:18px;height:18px"><use href="#i-atom"/></svg><svg class="ic spin d2" style="width:18px;height:18px"><use href="#i-book"/></svg>';
 function netState(){const n=document.getElementById("net");if(!n)return;
@@ -462,16 +476,22 @@ function vSec(){return `<div class="card"><h2 style="margin-top:0">Mon mot de pa
 <div class="card"><h2 style="margin-top:0">Intégrité du journal</h2><p class="hint">Chaque action est enregistrée avec sa date, son heure et son auteur, puis chaînée cryptographiquement à la précédente. Cette vérification détecte toute tentative de modification ou de suppression.</p><button class="add" data-a="verify">Vérifier l’intégrité du journal</button></div>
 <div class="card"><h2 style="margin-top:0">Journal de sécurité (100 dernières actions)</h2>${D.log.map(l=>`<div class="hint" style="margin:0 0 4px">${esc(l.t)} · <b>${esc(l.w)}</b> · ${esc(l.k)}${l.o||l.v?" : « "+esc(l.o)+" » → « "+esc(l.v)+" »":""}</div>`).join("")||'<p class="hint">Journal vide.</p>'}</div>`}
 
+function vGuide(){const a=adm();
+return `<div class="card"><h2 style="margin-top:0">Guide d’utilisation</h2><p class="hint">Téléchargez le guide en PDF pour apprendre à utiliser Virtual School pas à pas, ou pour le transmettre à vos collègues.</p>
+<div class="bar">${a?'<a class="btn" href="guide-administrateur.pdf" download>📘 Guide de l’administrateur (PDF)</a>':""}<a class="btn" href="guide-professeur.pdf" download>📗 Guide du professeur (PDF)</a></div></div>
+<div class="card"><h2 style="margin-top:0">Installer Virtual School sur votre téléphone</h2><p class="hint">Une icône apparaît avec vos autres applications : plus besoin de chercher le lien.</p>
+${INST?'<button class="add" data-a="install">Installer sur cet appareil</button>':'<p class="hint" style="margin:0"><b>Android (Chrome)</b> : ouvrez le menu ⋮ puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».<br><b>iPhone (Safari)</b> : touchez le bouton Partager, puis « Sur l’écran d’accueil ».</p>'}</div>
+<div class="card"><h2 style="margin-top:0">Pour commencer</h2>${a?'<ol style="margin:0;padding-left:20px;line-height:1.8"><li>Onglet <b>Règles</b> : logo, niveaux, périodes, matières, coefficients.</li><li>Onglet <b>Élèves</b> : ajoutez vos classes et vos élèves.</li><li>Onglet <b>Professeurs</b> : donnez le code de l’établissement et approuvez les comptes.</li><li>Onglets <b>Notes</b> et <b>Absences</b> : la saisie commence.</li><li>Onglet <b>Bulletins</b> : consultez et imprimez.</li><li>Onglet <b>Parents</b> : publiez les résultats et envoyez les codes.</li></ol>':'<ol style="margin:0;padding-left:20px;line-height:1.8"><li>Onglet <b>Notes</b> : choisissez classe, période, matière et type d’évaluation.</li><li>Saisissez les notes (plusieurs notes : séparées par un espace) puis Entrée.</li><li>Onglet <b>Absences</b> : signalez absences et retards.</li><li>Onglet <b>Ma classe</b> : suivez les résultats.</li></ol>'}</div>`}
 function render(){if(PQ){renderParent();return}const root=document.getElementById("app");applyBrand();
 if(!PR){root.innerHTML=`<main>${vAuth()}</main>`;return}
 if(!PR.approved){root.innerHTML=`<main>${vPending()}</main>`;return}
 if(BILL&&!BILL.active){root.innerHTML=`<header class="np top"><div class="in"><div class="brand"><div class="hmark">${VSMARK}</div><div><h1>${esc(BILL.name)}</h1><span class="tag">VIRTUAL SCHOOL</span></div></div><div class="bar" style="margin:0"><button data-a="refresh">Actualiser</button><button data-a="logout">Déconnexion</button></div></div></header><main>${billCard()}</main>`;return}
 ensure();const np=D.req.filter(r=>r.s=="en attente").length+(adm()?D.profs.filter(p=>!p.ok).length:0);
-const tabs=adm()?[["rules","Règles"],["stud","Élèves"],["profs","Professeurs"],["notes","Notes"],["abs","Absences"],["req","Demandes"+(np?" ("+np+")":"")],["bull","Bulletins"],["com","Devoir commun"],["par","Parents"],["fees","Frais"],["bs","Modèle du bulletin"],["sug","Suggestions"],["bill","Abonnement"],["sec","Sécurité"],...(BILL&&BILL.owner?[["own","Propriétaire"]]:[])]:[["notes","Notes"],["abs","Absences"],["bull","Ma classe"]];
+const tabs=adm()?[["rules","Règles"],["stud","Élèves"],["profs","Professeurs"],["notes","Notes"],["abs","Absences"],["req","Demandes"+(np?" ("+np+")":"")],["bull","Bulletins"],["com","Devoir commun"],["par","Parents"],["fees","Frais"],["bs","Modèle du bulletin"],["guide","Guide"],["sug","Suggestions"],["bill","Abonnement"],["sec","Sécurité"],...(BILL&&BILL.owner?[["own","Propriétaire"]]:[])]:[["notes","Notes"],["abs","Absences"],["bull","Ma classe"],["guide","Guide"]];
 if(!tabs.find(t=>t[0]==UI.tab)&&!((UI.tab=="sheet"||UI.tab=="sheets")&&adm()))UI.tab=tabs[0][0];
 const until=BILL?[BILL.trial_end,BILL.paid_until].filter(Boolean).map(x=>new Date(x)).sort((x,y)=>y-x)[0]:null,dl=until?Math.ceil((until-new Date())/864e5):99,pd=BILL&&BILL.paid_until&&new Date(BILL.paid_until)>new Date(),
 warn=adm()&&BILL&&dl<=14&&UI.tab!="bill"?`<div class="warn np"><span>${pd?"Votre abonnement expire dans "+dl+" jour(s).":"Essai gratuit : "+dl+" jour(s) restant(s)."}</span><button class="add" data-a="tab" data-i="bill">S’abonner</button></div>`:"";
-const V={rules:vRules,stud:vStud,profs:vProfs,notes:vNotes,req:vReq,bull:vBull,sheet:vSheet,sheets:vSheets,bs:vBs,abs:vAbs,com:vCom,par:vPar,fees:vFees,sec:vSec,sug:vSug,bill:billTab,own:vOwn}[UI.tab];
+const V={rules:vRules,stud:vStud,profs:vProfs,notes:vNotes,req:vReq,bull:vBull,sheet:vSheet,sheets:vSheets,bs:vBs,abs:vAbs,com:vCom,par:vPar,fees:vFees,sec:vSec,sug:vSug,guide:vGuide,bill:billTab,own:vOwn}[UI.tab];
 root.innerHTML=`<header class="np top"><div class="in"><div class="brand">${LG()?`<img src="${esc(LG())}" alt="">`:`<div class="hmark">${VSMARK}</div>`}<div><h1 id="hs">${esc(D.school)}</h1><span class="tag">VIRTUAL SCHOOL</span></div></div><div class="bar" style="margin:0"><span class="hint" style="margin:0">${esc(PR.full_name)}</span><button data-a="refresh">Actualiser</button><button data-a="logout">Déconnexion</button></div></div></header>${warn}
 <nav class="np">${tabs.map(([k,l])=>`<button data-a="tab" data-i="${k}" class="${UI.tab==k?"on":""}">${l}</button>`).join("")}</nav><main>${V()}</main>`}
 
@@ -525,7 +545,7 @@ if(d.a=="signup"){await doSignup();return}
 if(d.a=="logout"){await sb.auth.signOut();PR=null;render();return}
 if(d.a=="refresh"){await reload();return}
 if(!PR||!PR.approved)return;
-if(!["tab","absent"].includes(d.a)&&!adm())return;
+if(!["tab","absent","install"].includes(d.a)&&!adm())return;
 try{switch(d.a){
 case"tab":UI.tab=d.i;if(d.i=="sug")await loadSug();if(d.i=="bill"||d.i=="sec")BILL=ck(await sb.rpc("billing_status")).data;if(d.i=="own")await loadOwner();if(d.i=="sec")await loadMfa();break;
 case"add":CL()[d.l].push(d.l=="types"?{i:nid(),n:"Nouveau",w:0}:d.l=="subjects"?{i:nid(),n:"Nouvelle matière",c:1}:d.l=="periods"?{i:nid(),n:"Période",w:1,lock:false}:{i:nid(),n:"Mention",m:0});await saveCfg();break;
@@ -574,6 +594,7 @@ case"verify":{const r=ck(await sb.rpc("verify_audit")).data;alert(r.ok?"✅ Jour
 case"mfaon":{const r=ck(await sb.auth.mfa.enroll({factorType:"totp",friendlyName:"VS "+Date.now()}));MFE={id:r.data.id,qr:r.data.totp.qr_code,secret:r.data.totp.secret};break}
 case"mfaconf":{const ch=ck(await sb.auth.mfa.challenge({factorId:MFE.id}));ck(await sb.auth.mfa.verify({factorId:MFE.id,challengeId:ch.data.id,code:val("mfc").trim()}));MFE=null;MFS=true;alert("Double authentification activée.");break}
 case"mfaoff":{if(!confirm("Désactiver la double authentification ?"))return;const f=ck(await sb.auth.mfa.listFactors());for(const x of (f.data.totp||[]))ck(await sb.auth.mfa.unenroll({factorId:x.id}));MFS=false;break}
+case"install":if(INST){INST.prompt();try{await INST.userChoice}catch{}INST=null}break;
 case"ownref":await loadOwner();break;
 case"ownbill":{const note=prompt("Note (facultatif) :")||"";ck(await sb.rpc("owner_decide_billing",{p_id:d.i,p_ok:d.k=="1",p_note:note}));await loadOwner();break}
 case"ownsusp":ck(await sb.rpc("owner_set_school",{p_id:d.i,p_suspended:d.k=="1"}));await loadOwner();break;
