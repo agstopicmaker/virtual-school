@@ -92,6 +92,8 @@ a.btn{display:inline-block;border:1px solid var(--bd);background:var(--card);col
 .spin{animation:spin 2.2s linear infinite}.spin.d2{animation-duration:3s;animation-direction:reverse}.spin.d3{animation-duration:4s}@keyframes spin{to{transform:rotate(360deg)}}
 .splash{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;align-content:center;min-height:70vh;color:var(--ac)}.splash p{flex-basis:100%;text-align:center;color:var(--mut);margin:0}
 .warn{max-width:1068px;margin:8px auto;padding:10px 14px;border-radius:12px;background:#fff4d6;color:#5a4300;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sh-qr{display:flex;gap:12px;align-items:center;margin:16px 0 4px;font-size:10.5px;color:var(--mut);line-height:1.4}.sh-qr svg{width:78px;height:78px;flex:none;border:1px solid var(--bd);border-radius:6px}.sh-qr b{color:var(--tx);font-size:11.5px}.sh-qr span{font-family:ui-monospace,Consolas,monospace;color:var(--tx)}
+.prv{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
 <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3M7.5 15h9"/></symbol>
@@ -114,8 +116,8 @@ if(typeof supabase==="undefined"){document.getElementById("app").innerHTML='<div
 const CFG=window.APP_CONFIG||{};
 if(!CFG.url||CFG.url.includes("VOTRE")){document.getElementById("app").innerHTML='<main><div class="card login"><h1>Configuration manquante</h1><p class="hint">Ouvrez le fichier config.js et collez-y l’adresse et la clé publique de votre projet Supabase.</p></div></main>';throw new Error("config")}
 let REC=/type=recovery/.test(location.hash);
-const PQ=new URLSearchParams(location.search).get("parent");
-if(PQ){const m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m)}
+const PQ=new URLSearchParams(location.search).get("parent"),VQ=new URLSearchParams(location.search).get("verify"),VH=new URLSearchParams(location.search).get("h")||"";let VR=null;
+if(PQ||VQ){const m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m)}
 let INST=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();INST=e;if(typeof PR!=="undefined"&&PR)render()});
 if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 let inflight=0,slow=false,slowT=null;
@@ -136,8 +138,8 @@ const D={school:"",invite:"",levels:[],classMap:{},brand:{logo:"",color:"#1685D4
 const PV={res:null,sel:""};
 let BILL=null,OW=null,SUG=[],MFS=false,MFE=null,PROOF="",SFILE="";const OWF={};
 const UI={tab:"",lv:"",p:"",cl:"",sub:"",ty:"",st:"",mode:"login"};
-const BS0={tpl:"moderne",font:"sans",title:"BULLETIN DE NOTES",logo:true,name:true,addr:true,year:true,stu:true,col:{coef:true,det:false,avg:true,cls:true,rk:false,bar:true,app:true},kpi:{g:true,rk:true,cls:true,mm:false,men:true,dec:true,ann:true},obs:false,abs:true,deco:true,sign:true,signLbl:"La direction",signName:"",foot:""};
-const mergeBs=b=>({...BS0,...b,col:{...BS0.col,...(b.col||{})},kpi:{...BS0.kpi,...(b.kpi||{})}});D.bs=mergeBs({});D.abs=[];D.pay=[];D.payh=[];D.codes={};D.fees={};D.cur="FCFA";D.portal="";D.pub=new Set();
+const BS0={tpl:"moderne",font:"sans",title:"BULLETIN DE NOTES",logo:true,name:true,addr:true,year:true,stu:true,col:{coef:true,det:false,avg:true,cls:true,rk:false,bar:true,app:true},kpi:{g:true,rk:true,cls:true,mm:false,men:true,dec:true,ann:true},obs:false,abs:true,qr:true,deco:true,sign:true,signLbl:"La direction",signName:"",foot:""};
+const mergeBs=b=>({...BS0,...b,col:{...BS0.col,...(b.col||{})},kpi:{...BS0.kpi,...(b.kpi||{})}});D.bs=mergeBs({});D.abs=[];D.pay=[];D.payh=[];D.codes={};D.fees={};D.cur="FCFA";D.portal="";D.pub=new Set();D.pubMap={};
 const VSMARK=`<svg viewBox="-16 -8 320 270" xmlns="http://www.w3.org/2000/svg" aria-label="Virtual School"><defs><linearGradient id="vsS" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22C7B8"/><stop offset="1" stop-color="#1685D4"/></linearGradient><linearGradient id="vsP" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F3FBFF"/><stop offset="1" stop-color="#DFF8F4"/></linearGradient></defs><rect x="18" y="10" width="252" height="218" rx="58" fill="#10243A"/><rect x="39" y="31" width="210" height="174" rx="43" fill="url(#vsS)"/><rect x="39" y="31" width="210" height="174" rx="43" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
 <g transform="rotate(-14 144 118)"><ellipse cx="144" cy="118" rx="150" ry="54" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><circle r="8" fill="#FFD76A"><animateMotion dur="7s" repeatCount="indefinite" path="M-6,118 a150,54 0 1,0 300,0 a150,54 0 1,0 -300,0"/></circle></g>
 <path class="sp" d="M214 52l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#FFF3B0"/><path class="sp2" d="M60 178l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" fill-opacity=".85"/>
@@ -168,6 +170,75 @@ const LG=()=>/^data:image\//.test(D.brand.logo||"")?D.brand.logo:"";
 function applyBrand(){document.documentElement.style.setProperty("--ac",PR&&/^#[0-9a-f]{6}$/i.test(D.brand.color||"")?D.brand.color:"#1685D4")}
 function setLogo(f){return new Promise(ok=>{if(f.size>5e6){alert("Image trop lourde (5 Mo maximum).");return ok()}
 const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=async()=>{const k=Math.min(1,240/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);D.brand.logo=c.toDataURL("image/webp",.9);try{await saveCfg()}catch(e){alert(e.message)}render();ok()};im.onerror=()=>{alert("Image illisible.");ok()};im.src=r.result};r.readAsDataURL(f)})}
+/* Générateur de QR code (octets, correction M, versions 1 à 10) */
+const QR=(()=>{
+const ECC=[0,10,16,26,18,24,16,18,22,22,26],BLK=[0,1,1,1,2,2,4,4,4,5,5],EXP=new Array(512),LOG=new Array(256);
+let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11D}for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+const gm=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>=7)r-=36}return r};
+function gen(d){let r=[1];for(let i=0;i<d;i++){const n=new Array(r.length+1).fill(0);for(let j=0;j<r.length;j++){n[j]^=r[j];n[j+1]^=gm(r[j],EXP[i])}r=n}return r}
+function rem(data,g){const d=g.length-1,r=new Array(d).fill(0);for(const b of data){const f=b^r.shift();r.push(0);for(let i=0;i<d;i++)r[i]^=gm(g[i+1],f)}return r}
+function make(text){
+const bytes=[...new TextEncoder().encode(text)];let ver=1;
+for(;ver<=10;ver++){const cap=Math.floor(raw(ver)/8)-ECC[ver]*BLK[ver];if(4+(ver<10?8:16)+8*bytes.length<=cap*8)break}
+if(ver>10)throw new Error("Texte trop long pour le QR code");
+const R=Math.floor(raw(ver)/8),ec=ECC[ver],nb=BLK[ver],cap=R-ec*nb,bits=[];
+const put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));
+put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+const cw=[];for(let i=0;i<bits.length;i+=8){let v=0;for(let j=0;j<8;j++)v=v*2+bits[i+j];cw.push(v)}
+for(let p=0xEC;cw.length<cap;p^=0xEC^0x11)cw.push(p);
+const g=gen(ec),sl=Math.floor(R/nb),ns=nb-R%nb,blocks=[],eccs=[];let k=0;
+for(let i=0;i<nb;i++){const dl=sl-ec+(i<ns?0:1),dd=cw.slice(k,k+dl);k+=dl;blocks.push(dd);eccs.push(rem(dd,g))}
+const out=[];for(let i=0;i<sl-ec+1;i++)for(let j=0;j<nb;j++)if(i<blocks[j].length)out.push(blocks[j][i]);
+for(let i=0;i<ec;i++)for(let j=0;j<nb;j++)out.push(eccs[j][i]);
+const size=ver*4+17,M=Array.from({length:size},()=>new Array(size).fill(false)),F=Array.from({length:size},()=>new Array(size).fill(false));
+const setF=(xx,yy,d)=>{M[yy][xx]=d;F[yy][xx]=true};
+for(let i=0;i<size;i++){setF(6,i,i%2==0);setF(i,6,i%2==0)}
+const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const xx=cx+dx,yy=cy+dy;if(xx>=0&&xx<size&&yy>=0&&yy<size){const d=Math.max(Math.abs(dx),Math.abs(dy));setF(xx,yy,d!=2&&d!=4)}}};
+finder(3,3);finder(size-4,3);finder(3,size-4);
+const na=ver==1?0:Math.floor(ver/7)+2,pos=[];
+if(na){const step=Math.ceil((ver*4+4)/(na*2-2))*2;pos.push(6);for(let p=size-7,a=[];pos.length<na;p-=step)pos.splice(1,0,p)}
+for(let i=0;i<pos.length;i++)for(let j=0;j<pos.length;j++){if((i==0&&j==0)||(i==0&&j==pos.length-1)||(i==pos.length-1&&j==0))continue;
+for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)setF(pos[i]+dx,pos[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1)}
+const fmt=m=>{const d=(0<<3)|m;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412,bit=i=>((b>>>i)&1)!=0;
+for(let i=0;i<=5;i++)setF(8,i,bit(i));setF(8,7,bit(6));setF(8,8,bit(7));setF(7,8,bit(8));for(let i=9;i<15;i++)setF(14-i,8,bit(i));
+for(let i=0;i<8;i++)setF(size-1-i,8,bit(i));for(let i=8;i<15;i++)setF(8,size-15+i,bit(i));setF(8,size-8,true)};
+fmt(0);
+if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const c=((b>>>i)&1)!=0,a=size-11+i%3,bb=Math.floor(i/3);setF(a,bb,c);setF(bb,a,c)}}
+let n=0;for(let right=size-1;right>=1;right-=2){if(right==6)right=5;for(let v=0;v<size;v++)for(let j=0;j<2;j++){const xx=right-j,up=((right+1)&2)==0,yy=up?size-1-v:v;if(!F[yy][xx]&&n<out.length*8){M[yy][xx]=((out[n>>>3]>>>(7-(n&7)))&1)!=0;n++}}}
+const mask=m=>{for(let y=0;y<size;y++)for(let xx=0;xx<size;xx++){if(F[y][xx])continue;let inv;switch(m){case 0:inv=(xx+y)%2==0;break;case 1:inv=y%2==0;break;case 2:inv=xx%3==0;break;case 3:inv=(xx+y)%3==0;break;case 4:inv=(Math.floor(xx/3)+Math.floor(y/2))%2==0;break;case 5:inv=xx*y%2+xx*y%3==0;break;case 6:inv=(xx*y%2+xx*y%3)%2==0;break;default:inv=((xx+y)%2+xx*y%3)%2==0}if(inv)M[y][xx]=!M[y][xx]}};
+const pen=()=>{let p=0,dark=0;
+for(let a=0;a<size;a++)for(const row of [0,1]){let run=1,prev=null;for(let b=0;b<size;b++){const c=row?M[b][a]:M[a][b];if(c)dark++;if(c===prev){run++;if(run==5)p+=3;else if(run>5)p++}else{run=1;prev=c}}}
+for(let y=0;y<size-1;y++)for(let xx=0;xx<size-1;xx++){const c=M[y][xx];if(c===M[y][xx+1]&&c===M[y+1][xx]&&c===M[y+1][xx+1])p+=3}
+const pat=[1,0,1,1,1,0,1,0,0,0,0],pat2=[0,0,0,0,1,0,1,1,1,0,1];
+for(let a=0;a<size;a++)for(let b=0;b<=size-11;b++)for(const row of [0,1]){let m1=true,m2=true;for(let t=0;t<11;t++){const c=(row?M[b+t][a]:M[a][b+t])?1:0;if(c!=pat[t])m1=false;if(c!=pat2[t])m2=false}if(m1||m2)p+=40}
+const tot=size*size,kk=Math.ceil(Math.abs(dark*20-tot*10)/tot)-1;return p+Math.max(0,kk)*10};
+let best=0,bp=Infinity;for(let m=0;m<8;m++){mask(m);fmt(m);const p=pen();if(p<bp){bp=p;best=m}mask(m)}
+mask(best);fmt(best);return M}
+function svg(text,px){const M=make(text),n=M.length,q=4;let d="";
+for(let y=0;y<n;y++){let x0=-1;for(let xx=0;xx<=n;xx++){const on=xx<n&&M[y][xx];if(on&&x0<0)x0=xx;if(!on&&x0>=0){d+=`M${x0+q} ${y+q}h${xx-x0}v1h-${xx-x0}z`;x0=-1}}}
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+2*q} ${n+2*q}" width="${px||100}" height="${px||100}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+return{make,svg}})();
+
+
+function cyrb53(str,seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+const chkOf=X=>{const r=v=>v==null?"":(+v).toFixed(3);return cyrb53([X.s.mat,X.p,r(X.g),X.rk?X.rk.r+"/"+X.rk.n:"",X.men||"",...X.rows.map(q=>q.n+":"+r(q.m)+":"+r(q.cm))].join("|")).toString(36)};
+const nz=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function parseTable(text){text=String(text||"").replace(/^\uFEFF/,"");const lines=text.split(/\r?\n/).filter(l=>l.trim()!=="");if(!lines.length)return[];
+const d=text.includes("\t")?"\t":(text.includes(";")?";":",");
+return lines.map(l=>{const out=[];let cur="",q=false;for(let i=0;i<l.length;i++){const c=l[i];if(q){if(c==='"'){if(l[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===d){out.push(cur.trim());cur=""}else cur+=c}out.push(cur.trim());return out})}
+const csvOf=rows=>"\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
+function dl(name,data,type){const a=document.createElement("a");a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click()}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+function zipStore(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const u16=n=>[n&255,(n>>>8)&255],u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+const now=new Date(),dt=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate(),tm=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1);
+for(const f of files){const nm=enc.encode(f.name),d=typeof f.data=="string"?enc.encode(f.data):f.data,crc=CRC(d);
+const lh=new Uint8Array([0x50,0x4B,3,4,20,0,0,8,0,0,...u16(tm),...u16(dt),...u32(crc),...u32(d.length),...u32(d.length),...u16(nm.length),0,0,...nm]);
+parts.push(lh,d);cd.push(new Uint8Array([0x50,0x4B,1,2,20,0,20,0,0,8,0,0,...u16(tm),...u16(dt),...u32(crc),...u32(d.length),...u32(d.length),...u16(nm.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off),...nm]));off+=lh.length+d.length}
+const cs=cd.reduce((a,b)=>a+b.length,0),end=new Uint8Array([0x50,0x4B,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cs),...u32(off),0,0]);
+return new Blob([...parts,...cd,end],{type:"application/zip"})}
+function readFile(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{let t=r.result;if(t.includes("\uFFFD")){const r2=new FileReader();r2.onload=()=>res(r2.result);r2.readAsText(f,"windows-1252")}else res(t)};r.readAsText(f,"utf-8")})}
 const okLogo=l=>/^data:image\//.test(l||"")?l:"";
 const today=()=>new Date().toISOString().slice(0,10);
 const money=v=>new Intl.NumberFormat("fr-FR").format(Math.round(v||0))+" "+D.cur;
@@ -188,7 +259,7 @@ const ch=await sb.auth.mfa.challenge({factorId:fa.id});if(ch.error)return msg(ch
 const v=await sb.auth.mfa.verify({factorId:fa.id,challengeId:ch.data.id,code});if(v.error)return msg("Code incorrect.");
 UI.mode="login";await afterLogin()}
 async function loadAdmin(){await loadPay();D.codes={};ck(await sb.rpc("admin_codes")).data.forEach(x=>D.codes[x.id]={c:x.pcode,p:x.phone||""});
-D.pub=new Set((await fetchAll("published","student_id,period",q=>q.order("at"))).map(x=>x.student_id+"|"+x.period))}
+D.pub=new Set();D.pubMap={};(await fetchAll("published","student_id,period,vcode,chk,version",q=>q.order("at"))).forEach(x=>{const k=x.student_id+"|"+x.period;D.pub.add(k);D.pubMap[k]={v:x.vcode,chk:x.chk,ver:x.version}})}
 async function fetchAll(tbl,cols,build){let out=[],from=0;for(;;){let q=sb.from(tbl).select(cols);if(build)q=build(q);const{data,error}=await q.range(from,from+999);if(error)throw error;out=out.concat(data);if(data.length<1000)break;from+=1000}return out}
 const saveCfg=async()=>ck(await sb.from("schools").update({name:D.school,config:{levels:D.levels,classMap:D.classMap,brand:D.brand,bulletin:D.bs,fees:D.fees,cur:D.cur}}).eq("id",SID));
 async function loadAll(){
@@ -356,9 +427,11 @@ return `<div class="sheet t-${B.tpl} f-${B.font}">${B.deco?'<svg class="ic wm"><
 ${B.stu?`<div class="sh-stu"><div><small>Élève</small><b>${esc(X.s.n)}</b></div><div><small>Matricule</small><b>${esc(X.s.mat)}</b></div><div><small>Classe</small><b>${esc(X.s.cl)}</b></div><div><small>Effectif</small><b>${X.eff}</b></div></div>`:""}
 <table class="sh-tb"><tr>${th}</tr>${tr}</table>${k.length?`<div class="sh-kpi">${k.join("")}</div>`:""}
 ${B.abs&&X.ab?`<div class="sh-abs">Absences : ${X.ab.a} (dont ${X.ab.j} justifiée${X.ab.j>1?"s":""}) · Retards : ${X.ab.r}</div>`:""}
+${B.qr&&X.vq?`<div class="sh-qr">${QR.svg(X.vq,78)}<div><b>Vérifier l’authenticité de ce bulletin</b><br>Scannez ce code avec l’appareil photo d’un téléphone, ou ouvrez le lien, puis comparez les résultats affichés avec ceux de ce document.<br>Code : <span>${esc(X.vc||"")}</span></div></div>`:""}${X.stale?'<div class="hint np" style="margin-top:8px">⚠ Les résultats ont changé depuis la publication : publiez à nouveau (onglet Parents) pour obtenir un QR code valide.</div>':""}
 ${B.obs?'<div class="sh-obs"><small>Observation de la direction</small></div>':""}${B.sign?`<div class="sign"><div>${esc(B.signLbl)}${B.signName?`<b>${esc(B.signName)}</b>`:""}</div></div>`:""}${B.foot?`<div class="sh-foot">${esc(B.foot)}</div>`:""}
 ${B.deco?`<div class="sh-ico">${["atom","flask","book","quill","globe","compass"].map(q=>`<svg class="ic"><use href="#i-${q}"/></svg>`).join("")}</div>`:""}</div>`}
-function sheetHTML(s){const L=LV(s.cl),p=L.periods.find(x=>x.i==UI.p)||L.periods[0];return p?sheetFrom(bdata(s,L,p),D.bs,D.brand,D.school):""}
+function sheetHTML(s){const L=LV(s.cl),p=L.periods.find(x=>x.i==UI.p)||L.periods[0];if(!p)return"";const X=bdata(s,L,p),pm=D.pubMap[s.i+"|"+p.i];
+if(pm&&pm.v){if(pm.chk&&pm.chk===chkOf(X)){X.vc=pm.v;X.vq=location.origin+location.pathname+"?verify="+pm.v+"&h="+pm.chk}else X.stale=true}return sheetFrom(X,D.bs,D.brand,D.school)}
 function vSheet(){const s=D.students.find(x=>x.i==UI.st);if(!s)return"";return `<div class="bar np"><button data-a="tab" data-i="bull">← Retour</button><button class="add" data-a="print">🖨️ Imprimer / PDF</button></div>${sheetHTML(s)}`}
 function vSheets(){const L=D.students.filter(s=>s.cl==UI.cl);return `<div class="bar np"><button data-a="tab" data-i="bull">← Retour</button><button class="add" data-a="print">🖨️ Imprimer les ${L.length} bulletins (PDF)</button></div>${L.map(x=>sheetHTML(x)).join("")}`}
 function vBs(){const s=D.students.find(x=>x.cl==UI.cl)||D.students[0];
@@ -366,7 +439,7 @@ return `<div class="card"><h2 style="margin-top:0">Modèle du bulletin</h2><p cl
 <div class="g2">${bsel("tpl","Style",[["moderne","Moderne"],["classique","Classique (noir et blanc)"],["elegant","Élégant (double cadre)"]])}${bsel("font","Police",[["sans","Moderne (sans empattement)"],["serif","Classique (avec empattement)"]])}${bt("title","Titre du bulletin","BULLETIN DE NOTES")}</div>
 <h2>En-tête</h2><div>${bc("logo","Logo")}${bc("name","Nom de l’établissement")}${bc("addr","Adresse / contact")}${bc("year","Année scolaire")}${bc("stu","Bloc élève (nom, matricule, classe, effectif)")}</div>
 <h2>Colonnes du tableau</h2><div>${bc("col.coef","Coefficient")}${bc("col.det","Détail par type d’évaluation")}${bc("col.avg","Moyenne de l’élève")}${bc("col.cls","Moyenne de la classe")}${bc("col.rk","Rang par matière")}${bc("col.bar","Barre visuelle")}${bc("col.app","Appréciation")}</div>
-<h2>Résultats en bas du bulletin</h2><div>${bc("kpi.g","Moyenne générale")}${bc("kpi.rk","Rang")}${bc("kpi.cls","Moyenne de la classe")}${bc("kpi.mm","Meilleure et plus faible moyenne de la classe")}${bc("kpi.men","Mention")}${bc("kpi.dec","Décision (admis / non admis)")}${bc("kpi.ann","Moyenne annuelle")}${bc("abs","Absences et retards")}</div>
+<h2>Résultats en bas du bulletin</h2><div>${bc("kpi.g","Moyenne générale")}${bc("kpi.rk","Rang")}${bc("kpi.cls","Moyenne de la classe")}${bc("kpi.mm","Meilleure et plus faible moyenne de la classe")}${bc("kpi.men","Mention")}${bc("kpi.dec","Décision (admis / non admis)")}${bc("kpi.ann","Moyenne annuelle")}${bc("abs","Absences et retards")}${bc("qr","QR code de vérification (bulletins publiés)")}</div>
 <h2>Bas de page</h2><div>${bc("deco","Illustrations scientifiques et littéraires")}${bc("obs","Zone d’observation de la direction")}${bc("sign","Signature de l’administration")}</div>
 <div class="g2" style="margin-top:10px">${bt("signLbl","Libellé de la signature","La direction")}${bt("signName","Nom du directeur (facultatif)","")}${bt("foot","Message en bas de page (facultatif)","")}</div></div>
 <div class="card"><h2 style="margin-top:0">Aperçu</h2>${s?`<div class="pv">${sheetHTML(s)}</div>`:'<p class="hint">Ajoutez un élève dans l’onglet Élèves pour voir l’aperçu.</p>'}</div>`}
@@ -396,12 +469,13 @@ P=D.pay.filter(p=>S.some(s=>s.i==p.student_id)).slice(0,60),H=D.payh.filter(h=>S
 return `<div class="card"><h2 style="margin-top:0">Frais de scolarité</h2><p class="hint">Indiquez la monnaie et le montant annuel de chaque classe, puis enregistrez les paiements reçus.</p>
 <div class="g2"><div><label>Monnaie</label><input data-cur="1" value="${esc(D.cur)}"></div></div><h2>Montant annuel par classe</h2>
 ${classes().map(c=>`<div class="row"><div style="flex:1">${esc(c)}</div><input type="number" data-fee="${esc(c)}" value="${D.fees[c]||0}" style="flex:1"></div>`).join("")||'<p class="hint">Ajoutez d’abord des élèves.</p>'}</div>
-${S.length?`<div class="card"><h2 style="margin-top:0">Paiements</h2><p class="hint">Un élève ne peut jamais payer plus que le montant dû : le système refuse tout dépassement. Chaque paiement reçoit un numéro de reçu, et toute modification ou annulation est enregistrée avec la date, l’heure, l’auteur et le motif.</p><div class="bar">${sel("cl",classes().map(c=>[c,c]))}</div>
+${S.length?`${finCard()}
+<div class="card"><h2 style="margin-top:0">Paiements</h2><p class="hint">Un élève ne peut jamais payer plus que le montant dû : le système refuse tout dépassement. Chaque paiement reçoit un numéro de reçu, et toute modification ou annulation est enregistrée avec la date, l’heure, l’auteur et le motif.</p><div class="bar">${sel("cl",classes().map(c=>[c,c]))}</div>
 <div class="chips"><div><b>${money(S.length*due)}</b><small>Attendu</small></div><div><b>${money(got)}</b><small>Encaissé</small></div><div><b>${money(Math.max(0,S.length*due-got))}</b><small>Reste</small></div></div>
 <div class="scroll"><table><tr><th>Élève</th><th>Dû</th><th>Payé</th><th>Reste</th><th>État</th><th>Nouveau paiement</th><th></th></tr>
 ${S.map(s=>{const pd=paidOf(s.i),bal=due-pd,st=due<=0?"":bal<=0?'<span class="tag2 st-ok">Soldé</span>':pd>0?'<span class="tag2 st-part">Partiel</span>':'<span class="tag2 st-due">Impayé</span>',off=due<=0||bal<=0;
 return`<tr><td>${esc(s.n)}</td><td>${money(due)}</td><td>${money(pd)}</td><td>${money(Math.max(0,bal))}</td><td>${st}</td><td><input type="number" id="pa${s.i}" placeholder="max ${Math.max(0,bal)}" max="${Math.max(0,bal)}" style="min-width:110px"${off?" disabled":""}></td><td><button class="add" data-a="pay" data-i="${s.i}"${off?" disabled":""}>Enregistrer</button>${bal>0&&due>0?` <a class="btn" target="_blank" href="${esc(wa((D.codes[s.i]||{}).p,"Bonjour, un solde de "+money(bal)+" reste à payer pour "+s.n+" ("+D.school+"). Merci."))}">💬 Rappel</a>`:""}</td></tr>`}).join("")}</table></div></div>
-<div class="card"><h2 style="margin-top:0">Paiements enregistrés</h2>${P.length?`<div class="scroll"><table><tr><th>Date et heure</th><th>Reçu</th><th>Élève</th><th>Montant</th><th>Enregistré par</th><th>État</th><th></th></tr>${P.map(p=>`<tr${p.voided?' style="opacity:.55"':""}><td>${esc(fmt(p.created_at))}</td><td>${esc(p.receipt||"–")}</td><td>${esc(nm(p.student_id))}</td><td>${p.voided?`<s>${money(p.amount)}</s>`:money(p.amount)}</td><td>${esc(p.by_name||"")}</td><td>${p.voided?'<span class="tag2 st-due">Annulé</span> '+esc(p.void_reason||""):p.edited?'<span class="tag2 st-part">Modifié</span>':'<span class="tag2 st-ok">Valide</span>'}</td><td>${p.voided?"":`<button data-a="editpay" data-i="${p.id}">Modifier</button> <button class="x" data-a="voidpay" data-i="${p.id}">Annuler</button>`}</td></tr>`).join("")}</table></div>`:'<p class="hint">Aucun paiement enregistré pour cette classe.</p>'}</div>
+<div class="card"><h2 style="margin-top:0">Paiements enregistrés</h2>${P.length?`<div class="scroll"><table><tr><th>Date et heure</th><th>Reçu</th><th>Élève</th><th>Montant</th><th>Enregistré par</th><th>État</th><th></th></tr>${P.map(p=>`<tr${p.voided?' style="opacity:.55"':""}><td>${esc(fmt(p.created_at))}</td><td>${esc(p.receipt||"–")}</td><td>${esc(nm(p.student_id))}</td><td>${p.voided?`<s>${money(p.amount)}</s>`:money(p.amount)}</td><td>${esc(p.by_name||"")}</td><td>${p.voided?'<span class="tag2 st-due">Annulé</span> '+esc(p.void_reason||""):p.edited?'<span class="tag2 st-part">Modifié</span>':'<span class="tag2 st-ok">Valide</span>'}</td><td>${p.voided?"":`<button data-a="receipt" data-i="${p.id}">Reçu</button> <button data-a="editpay" data-i="${p.id}">Modifier</button> <button class="x" data-a="voidpay" data-i="${p.id}">Annuler</button>`}</td></tr>`).join("")}</table></div>`:'<p class="hint">Aucun paiement enregistré pour cette classe.</p>'}</div>
 <div class="card"><h2 style="margin-top:0">Historique des modifications de paiements</h2><p class="hint">Ce journal ne peut être ni modifié ni effacé.</p>${H.length?`<div class="scroll"><table><tr><th>Date et heure</th><th>Action</th><th>Élève</th><th>Montant</th><th>Motif</th><th>Par</th></tr>${H.map(h=>`<tr><td>${esc(fmt(h.at))}</td><td>${esc(h.action)}</td><td>${esc(nm(h.student_id))}</td><td>${h.old_amount!=null?money(h.old_amount)+" → ":""}${h.new_amount!=null?money(h.new_amount):"annulé"}</td><td>${esc(h.reason||"")}</td><td>${esc(h.by_name||"")}</td></tr>`).join("")}</table></div>`:'<p class="hint">Aucune modification.</p>'}</div>`:""}`}
 
 function comData(){const Lv=D.levels.find(l=>l.i==UI.cv)||D.levels[0];UI.cv=Lv.i;if(!Lv.periods.find(x=>x.i==UI.cp))UI.cp=Lv.periods[0]?Lv.periods[0].i:"";
@@ -424,12 +498,20 @@ return `<div class="card"><h2 style="margin-top:0">Devoir commun et statistiques
 <h2>Comparaison des classes</h2><div class="scroll"><table><tr><th>Classe</th><th>Effectif</th><th>Moyenne</th><th>Réussite</th><th>Meilleure</th><th>Plus faible</th></tr>${per.map(o=>`<tr><td>${esc(o.c)}</td><td>${o.n}</td><td>${fx(Lv,o.m)}</td><td>${o.t==null?"–":o.t+" %"}</td><td>${fx(Lv,o.mx)}</td><td>${fx(Lv,o.mn)}</td></tr>`).join("")}</table></div>
 <h2>Classement général avec les notes de chaque matière</h2><div class="scroll"><table><tr><th>Rang</th><th>Matricule</th><th>Élève</th><th>Classe</th>${Lv.subjects.map(x=>`<th>${esc(x.n)}</th>`).join("")}<th>Résultat</th></tr>${R.map(o=>`<tr><td>${o.r}</td><td>${esc(o.s.mat)}</td><td>${esc(o.s.n)}</td><td>${esc(o.s.cl)}</td>${o.c.map(v=>`<td>${fx(Lv,v)}</td>`).join("")}<td><b>${fx(Lv,o.v)}</b></td></tr>`).join("")}</table></div></div>`}
 
+async function doVerify(){render();try{const r=await sb.rpc("verify_bulletin",{p_code:VQ,p_chk:VH});VR=r.data||{error:"Vérification impossible pour le moment. Réessayez."}}catch{VR={error:"Connexion impossible. Réessayez."}}renderVerify()}
+function renderVerify(){const root=document.getElementById("app");
+if(!VR){root.innerHTML='<div class="splash"><svg class="ic spin"><use href="#i-atom"/></svg><svg class="ic spin d2"><use href="#i-book"/></svg><svg class="ic spin d3"><use href="#i-globe"/></svg><p>Vérification en cours…</p></div>';return}
+const R=VR,f=v=>v==null?"–":(+v).toFixed(Math.max(0,Math.min(3,+R.dec||2))),col=R.match?"#14804a":"#92600A";let body;
+if(R.error)body=`<div class="card" style="border-color:#B3261E"><h2 style="margin-top:0;color:#B3261E">Bulletin non reconnu</h2><p>${esc(R.error)}</p><p class="hint">Un bulletin dont le code est inconnu peut être un faux. Contactez directement l’établissement.</p></div>`;
+else body=`<div class="card" style="border-color:${col}"><h2 style="margin-top:0;color:${col}">${R.match?"✔ Code reconnu — version à jour":"⚠ Code reconnu, mais ce n’est plus la version officielle actuelle"}</h2><p>${R.match?"Ce code correspond à la version officielle actuelle du bulletin.":"Le document que vous avez peut être ancien ou modifié."} <b>Comparez attentivement les résultats officiels ci-dessous avec ceux imprimés sur le document que vous tenez : ils doivent être identiques.</b></p></div>
+<div class="card"><h2 style="margin-top:0">Résultats officiels</h2><div class="scroll"><table><tr><th>Établissement</th><td>${esc(R.school)}</td></tr><tr><th>Élève</th><td>${esc(R.student)} (matricule ${esc(R.mat)})</td></tr><tr><th>Classe</th><td>${esc(R.class)}</td></tr><tr><th>Période</th><td>${esc(R.period)}</td></tr><tr><th>Moyenne générale</th><td><b>${f(R.g)} / ${esc(R.scale)}</b></td></tr><tr><th>Rang</th><td>${R.rk?R.rk.r+" / "+R.rk.n:"–"}</td></tr><tr><th>Mention</th><td>${esc(R.men||"–")}</td></tr><tr><th>Décision</th><td>${R.g==null?"–":+R.g>=+R.pass?"Admis":"Non admis"}</td></tr><tr><th>Publié le</th><td>${esc(fmt(R.at))} (version ${R.version})</td></tr></table></div></div>`;
+root.innerHTML=`<header class="np top"><div class="in"><div class="brand"><div class="hmark">${VSMARK}</div><div><h1>Vérification de bulletin</h1><span class="tag">VIRTUAL SCHOOL</span></div></div></div></header><main>${body}<p class="hint np" style="text-align:center">Vérifiez que l’adresse de cette page commence bien par celle de Virtual School.</p></main>`}
 function renderParent(){const root=document.getElementById("app");
 if(!PV.res){root.innerHTML=`<main><div class="login">${HERO}<div class="card"><h2 style="margin-top:0">Espace parents</h2><p class="hint">Saisissez le matricule de votre enfant et le code reçu de l’école.</p><label>Matricule</label><input id="pm" placeholder="M0001" autocomplete="off"><label style="margin-top:8px">Code d’accès</label><input id="pc" inputmode="numeric" autocomplete="off"><div id="msg" class="ko" style="margin-top:6px"></div><button class="add" data-a="pview" style="width:100%;margin-top:10px">Consulter</button></div></div></main>`;return}
 const R=PV.res,sc=R.school,br=sc.brand||{},B=mergeBs(sc.bulletin||{}),rs=R.results||[],fe=R.fees,bal=fe.due-fe.paid,mn=v=>new Intl.NumberFormat("fr-FR").format(Math.round(v))+" "+(sc.cur||"FCFA");
 document.documentElement.style.setProperty("--ac",/^#[0-9a-f]{6}$/i.test(br.color||"")?br.color:"#1685D4");
 if(!rs.find(x=>x.period==PV.sel))PV.sel=rs.length?rs[rs.length-1].period:"";
-const cur=rs.find(x=>x.period==PV.sel);
+const cur=rs.find(x=>x.period==PV.sel);if(cur&&cur.vcode&&cur.chk){cur.data.vq=location.origin+location.pathname+"?verify="+cur.vcode+"&h="+cur.chk;cur.data.vc=cur.vcode}
 root.innerHTML=`<header class="np top"><div class="in"><div class="brand">${okLogo(br.logo)?`<img src="${esc(okLogo(br.logo))}" alt="">`:`<div class="hmark">${VSMARK}</div>`}<div><h1>${esc(sc.name)}</h1><span class="tag">ESPACE PARENTS</span></div></div><button data-a="pout">Quitter</button></div></header><main>
 <div class="card np"><h2 style="margin-top:0">${esc(R.student.n)}</h2><p class="hint">Classe ${esc(R.student.cl)} · Matricule ${esc(R.student.mat)}</p><div class="chips"><div><b>${R.abs.total} (${R.abs.justified} justifiée${R.abs.justified>1?"s":""})</b><small>Absences</small></div><div><b>${R.abs.late}</b><small>Retards</small></div>${fe.due>0?`<div><b>${bal>0?mn(bal):"Soldé"}</b><small>Frais de scolarité</small></div>`:""}</div></div>
 ${cur?`<div class="bar np"><select data-pp="1">${rs.map(x=>`<option value="${esc(x.period)}"${x.period==PV.sel?" selected":""}>${esc(x.data.p)}</option>`).join("")}</select><button class="add" data-a="print">🖨️ Imprimer / PDF</button></div>${sheetFrom(cur.data,B,br,sc.name)}`:'<div class="card"><p class="hint">Aucun bulletin n’a encore été publié pour votre enfant.</p></div>'}</main>`}
@@ -471,8 +553,105 @@ return `<div class="card"><h2 style="margin-top:0">Espace propriétaire</h2><div
 <div class="card"><h2 style="margin-top:0">Tarifs et instructions de paiement</h2><div class="g2"><div><label>Prix par mois</label><input id="os_price_month" type="number" value="${esc(st.price_month||"")}"></div><div><label>Prix par an</label><input id="os_price_year" type="number" value="${esc(st.price_year||"")}"></div><div><label>Monnaie</label><input id="os_currency" value="${esc(st.currency||"FCFA")}"></div></div>
 <label style="margin-top:8px">Instructions affichées aux écoles (numéros NITA, AMANA, Wave, coordonnées bancaires…)</label><textarea id="os_instructions" rows="5">${esc(st.instructions||"")}</textarea><button class="add" data-a="ownset" style="margin-top:8px">Enregistrer</button></div>`}
 
+
+let IMP={st:"",nt:"",dc:"",sa:null,na:null};
+function anaStud(){const rows=parseTable(IMP.st);if(!rows.length)return{err:"Collez d’abord votre liste (ou choisissez un fichier)."};
+const h=rows[0].map(nz),isH=h.some(x=>["nom","nomprenom","nomcomplet","eleve","name","prenom"].includes(x)),ci=(...a)=>h.findIndex(x=>a.includes(x));
+let iN=0,iC=1,iT=2;if(isH){iN=ci("nom","nomprenom","nomcomplet","eleve","name","prenom");iC=ci("classe","class");iT=ci("telephone","tel","phone","telephoneduparent","telparent","parent");if(iN<0)iN=0}
+const dc=(IMP.dc||"").replace(/\|/g,"-").trim(),data=isH?rows.slice(1):rows,items=[],errs=[],seen=new Set(D.students.map(s=>nz(s.cl)+"|"+nz(s.n)));let dup=0;
+data.forEach((r,i)=>{const ln=i+(isH?2:1),n=(r[iN]||"").replace(/\s+/g," ").trim().slice(0,80),cl=((iC>=0?r[iC]:"")||dc).replace(/\|/g,"-").trim().slice(0,40),tel=iT>=0?(r[iT]||"").trim():"";
+if(!n){errs.push("Ligne "+ln+" : nom manquant");return}if(!cl){errs.push("Ligne "+ln+" : classe manquante pour « "+n+" »");return}
+const k=nz(cl)+"|"+nz(n);if(seen.has(k)){dup++;return}seen.add(k);items.push({n,cl,tel})});return{items,errs,dup}}
+function anaNotes(){const cl=UI.ic,L=LV(cl),p=UI.ip,t=UI.it,rows=parseTable(IMP.nt);
+if(rows.length<2)return{err:"Collez le tableau avec sa première ligne de titres (Matricule ; matières…)."};
+const h=rows[0].map(nz),iM=h.indexOf("matricule"),iNm=h.findIndex(x=>["nom","eleve","nomprenom","nomcomplet"].includes(x)),subj=L.subjects.map(s=>({s,k:nz(s.n)})),cols=[],unk=[];
+h.forEach((x,i)=>{if(i==iM||i==iNm)return;const m=subj.find(y=>y.k==x);if(m)cols.push({i,s:m.s});else if(rows[0][i])unk.push(rows[0][i])});
+if(iM<0&&iNm<0)return{err:"Il faut une colonne « Matricule » ou « Nom »."};
+if(!cols.length)return{err:"Aucune colonne ne correspond aux matières de ce niveau ("+L.subjects.map(s=>s.n).join(", ")+")."};
+const S=D.students.filter(s=>s.cl==cl),items=[],nf=[];let ex=0,oor=0;
+rows.slice(1).forEach((r,ri)=>{const id=iM>=0?(r[iM]||"").toUpperCase():"",nm=iNm>=0?nz(r[iNm]):"",st=(id&&S.find(s=>s.mat.toUpperCase()==id))||(nm&&S.find(s=>nz(s.n)==nm));
+if(!st){nf.push(r[iM>=0?iM:iNm]||("ligne "+(ri+2)));return}
+cols.forEach(c=>{const v=(r[c.i]||"").trim();if(!v)return;const k=[p,st.i,c.s.i,t].join("|");
+const bad=v.split(/[;\s]+/).some(z=>{const n=parseFloat(z.replace(",","."));return isNaN(n)||n<0||n>L.scale});
+if(bad){oor++;return}if(D.notes[k]){ex++;return}items.push({k,v})})});
+return{items,nf,unk,ex,oor,cols:cols.length}}
+function vImp(){const cs=classes();if(cs.length&&!cs.includes(UI.ic))UI.ic=cs[0];const L=cs.length?LV(UI.ic):null;
+if(L){if(!L.periods.find(x=>x.i==UI.ip))UI.ip=L.periods[0]?L.periods[0].i:"";if(!L.types.find(x=>x.i==UI.it))UI.it=L.types[0]?L.types[0].i:""}
+if(!D.levels.find(l=>l.i==UI.il))UI.il=D.levels[0].i;const A=IMP.sa,N=IMP.na;
+return `<div class="card"><h2 style="margin-top:0">Importer des élèves depuis Excel</h2>
+<p class="hint">1. Dans Excel, préparez 3 colonnes : <b>Nom</b>, <b>Classe</b>, <b>Téléphone du parent</b> (facultatif). 2. Sélectionnez-les, copiez (Ctrl + C) et collez ci-dessous (Ctrl + V), ou choisissez un fichier CSV. 3. Cliquez sur Analyser, vérifiez, puis Importer. Les élèves déjà présents ne sont jamais dupliqués.</p>
+<div class="bar"><button data-a="tplstud">Télécharger le modèle</button></div>
+<textarea data-imp="s" rows="6" placeholder="Nom Prénom (Tab) Classe (Tab) Téléphone">${esc(IMP.st)}</textarea>
+<div class="bar" style="margin-top:8px"><input type="file" accept=".csv,.txt,text/csv,text/plain" data-impf="s" style="max-width:280px"></div>
+<div class="g2"><div><label>Classe par défaut (si votre tableau n’a pas de colonne Classe)</label><input data-imp="dc" value="${esc(IMP.dc)}" placeholder="Ex. : 6ème A"></div><div><label>Niveau (règles de calcul) des nouvelles classes</label>${sel("il",D.levels.map(l=>[l.i,l.n]))}</div></div>
+<button class="add" data-a="impsan" style="margin-top:8px">Analyser</button>
+${A?(A.err?`<p class="ko">${esc(A.err)}</p>`:`<div class="prv"><div class="chips"><div><b>${A.items.length}</b><small>À importer</small></div><div><b>${A.dup}</b><small>Déjà présents</small></div><div><b>${A.errs.length}</b><small>Lignes refusées</small></div></div>
+${A.items.length?`<div class="scroll"><table><tr><th>Nom</th><th>Classe</th><th>Téléphone</th></tr>${A.items.slice(0,8).map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.cl)}</td><td>${esc(x.tel)}</td></tr>`).join("")}</table></div>${A.items.length>8?`<p class="hint">… et ${A.items.length-8} autre(s).</p>`:""}`:""}
+${A.errs.slice(0,6).map(e=>`<p class="ko" style="margin:2px 0">${esc(e)}</p>`).join("")}${A.items.length?`<button class="add" data-a="impgo" style="margin-top:8px">Importer ${A.items.length} élève(s)</button>`:""}</div>`):""}</div>
+<div class="card"><h2 style="margin-top:0">Importer des notes depuis Excel</h2>
+${cs.length?`<p class="hint">1. Choisissez la classe, la période et le type d’évaluation. 2. Téléchargez le modèle : il contient déjà vos élèves et les matières. 3. Remplissez les notes dans Excel, copiez le tableau (titres compris) et collez-le ci-dessous. <b>Aucune note déjà enregistrée n’est jamais écrasée.</b></p>
+<div class="bar">${sel("ic",cs.map(c=>[c,c]))}${sel("ip",L.periods.map(x=>[x.i,x.n]))}${sel("it",L.types.map(x=>[x.i,x.n]))}<button data-a="tplnotes">Télécharger le modèle</button></div>
+<textarea data-imp="n" rows="7" placeholder="Matricule (Tab) Nom (Tab) Mathématiques (Tab) Français…">${esc(IMP.nt)}</textarea>
+<div class="bar" style="margin-top:8px"><input type="file" accept=".csv,.txt,text/csv,text/plain" data-impf="n" style="max-width:280px"></div>
+<button class="add" data-a="impnsan">Analyser</button>
+${N?(N.err?`<p class="ko">${esc(N.err)}</p>`:`<div class="prv"><div class="chips"><div><b>${N.items.length}</b><small>Notes à ajouter</small></div><div><b>${N.ex}</b><small>Déjà saisies (ignorées)</small></div><div><b>${N.oor}</b><small>Valeurs refusées</small></div><div><b>${N.nf.length}</b><small>Élèves introuvables</small></div></div>
+${N.unk.length?`<p class="hint">Colonnes ignorées (aucune matière correspondante) : ${esc(N.unk.join(", "))}</p>`:""}${N.nf.length?`<p class="ko">Introuvables : ${esc(N.nf.slice(0,8).join(", "))}${N.nf.length>8?"…":""}</p>`:""}
+${N.items.length?`<button class="add" data-a="impngo" style="margin-top:8px">Importer ${N.items.length} note(s)</button>`:""}</div>`):""}`:'<p class="hint">Ajoutez d’abord des élèves.</p>'}</div>
+${BILL&&BILL.demo?`<div class="card"><h2 style="margin-top:0">École de démonstration</h2><p class="hint">Cette école est marquée comme démonstration : vous pouvez la remplir de données fictives (3 niveaux, 38 élèves, notes, absences, paiements, bulletins publiés) pour présenter l’application, puis tout effacer.</p><div class="bar"><button class="add" data-a="seed">Remplir avec des données fictives</button><button class="x" data-a="resetdemo">Tout effacer (réinitialiser)</button></div><p id="dstat" class="hint"></p></div>`:""}`}
+
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const FN=["Awa","Moussa","Fatima","Ibrahim","Aïcha","Souleymane","Mariama","Abdoul","Halima","Issoufou","Zeinabou","Harouna","Rakia","Oumarou","Salamatou","Boubacar","Hadiza","Amadou","Nafissa","Idrissa","Rahila","Mahamadou","Safiya","Yacouba"],LN=["Diallo","Maïga","Souley","Abdou","Hamidou","Garba","Issa","Moussa","Ali","Boubacar","Oumarou","Haladou","Tahirou","Seyni","Mamane","Adamou","Sani","Harouna","Djibo","Abba"];
+async function seedDemo(){const say=t=>{const e=document.getElementById("dstat");if(e)e.textContent=t},R=rng(2026);
+if(D.students.length&&!confirm("Cette école contient déjà des élèves. Ajouter quand même les données fictives ?"))return;
+say("Création des niveaux…");const l0=D.levels[0];l0.n="Collège (sur 20)";
+let l1=D.levels.find(l=>l.n=="Lycée (semestriel)"),l2=D.levels.find(l=>l.n=="Primaire (sur 10)");
+if(!l1){l1=mkLevel(TPL[1],"Lycée (semestriel)");D.levels.push(l1)}if(!l2){l2=mkLevel(TPL[2],"Primaire (sur 10)");D.levels.push(l2)}
+const cls=[["6ème A",l0,14],["Terminale D",l1,12],["CM2",l2,12]];
+D.school=D.school&&D.school!="Mon établissement"?D.school:"Collège Démo";D.brand.addr=D.brand.addr||"BP 1234, Niamey · Tél. +227 90 00 00 00";D.brand.year=D.brand.year||"2026-2027";
+cls.forEach(([c,l])=>{D.classMap[c]=l.i});D.fees={"6ème A":120000,"Terminale D":180000,"CM2":90000};D.cur="FCFA";await saveCfg();
+say("Ajout des élèves…");
+for(const[c,l,n]of cls){const names=new Set();while(names.size<n)names.add(FN[Math.floor(R()*FN.length)]+" "+LN[Math.floor(R()*LN.length)].toUpperCase());ck(await sb.rpc("add_students",{p_cl:c,p_names:[...names]}))}
+await loadAll();say("Saisie des notes…");const items=[];
+for(const[c,l]of cls){D.students.filter(s=>s.cl==c).forEach(s=>{const ab=Math.max(4,Math.min(19,11+(R()+R()+R()-1.5)*4));
+l.periods.slice(0,c=="6ème A"?2:1).forEach(p=>l.subjects.forEach(sub=>l.types.forEach((ty,ti)=>{const n=ti==l.types.length-1?1:2,vals=[];
+for(let q=0;q<n;q++)vals.push(Math.max(0,Math.min(l.scale,Math.round((ab+(R()-.5)*7)/20*l.scale*2)/2)));items.push({k:[p.i,s.i,sub.i,ty.i].join("|"),v:vals.join(" ")})})))})}
+for(let i=0;i<items.length;i+=500)ck(await sb.rpc("import_notes",{p_items:items.slice(i,i+500),p_label:"Démonstration"}));
+say("Absences et retards…");
+for(let i=0;i<14;i++){const s=D.students[Math.floor(R()*D.students.length)],d=new Date(Date.now()-Math.floor(R()*25)*864e5).toISOString().slice(0,10);ck(await sb.rpc("add_absence",{p_student:s.i,p_day:d,p_kind:R()<.6?"absence":"retard",p_note:""}))}
+say("Paiements…");
+for(const s of D.students){if(R()<.3)continue;const due=D.fees[s.cl]||0,amt=Math.min(due,Math.round(due*(R()<.35?1:.3+R()*.6)/1000)*1000);if(amt>0)ck(await sb.rpc("add_payment",{p_student:s.i,p_amount:amt,p_note:""}))}
+say("Publication des bulletins…");
+{const L=LV("6ème A"),p=L.periods[0];const rows=D.students.filter(x=>x.cl=="6ème A").map(x=>{const X=bdata(x,L,p);return{student:x.i,period:p.i,data:X,chk:chkOf(X)}});ck(await sb.rpc("publish_results",{p_rows:rows}))}
+await loadAll();say("Terminé.");alert("Données de démonstration créées.")}
+
+function vReceipt(){const p=D.pay.find(x=>x.id==UI.rid);if(!p)return"";const s=D.students.find(x=>x.i==p.student_id)||{},due=D.fees[s.cl]||0,lg=LG(),B=D.bs,
+paid=D.pay.filter(x=>x.student_id==p.student_id&&!x.voided&&x.created_at<=p.created_at).reduce((u,x)=>u+Number(x.amount),0);
+return `<div class="bar np"><button data-a="tab" data-i="fees">← Retour</button><button class="add" data-a="print">Imprimer / PDF</button></div>
+<div class="sheet t-${B.tpl} f-${B.font}"><div class="sh-top"><div class="sh-id">${lg?`<img src="${esc(lg)}" alt="">`:""}<div><div class="sh-school">${esc(D.school)}</div><div class="sh-sub">${esc(D.brand.addr)}</div></div></div><div class="sh-title"><b>REÇU DE PAIEMENT</b><span>N° ${esc(p.receipt||"–")}</span></div></div>
+<div class="sh-stu"><div><small>Élève</small><b>${esc(s.n)}</b></div><div><small>Matricule</small><b>${esc(s.mat)}</b></div><div><small>Classe</small><b>${esc(s.cl)}</b></div><div><small>Date</small><b>${esc(fmt(p.created_at))}</b></div></div>
+<div class="sh-kpi"><div class="big"><small>Montant reçu</small><b>${money(p.amount)}</b></div><div><small>Total payé après ce paiement</small><b>${money(paid)}</b></div><div><small>Montant annuel dû</small><b>${money(due)}</b></div><div><small>Reste à payer</small><b>${money(Math.max(0,due-paid))}</b></div></div>
+${p.voided?`<p class="koc"><b>PAIEMENT ANNULÉ</b> — ${esc(p.void_reason||"")}</p>`:""}<p class="sh-abs">Enregistré par ${esc(p.by_name||"")}.</p>
+<div class="sign"><div>${esc(B.signLbl)}${B.signName?`<b>${esc(B.signName)}</b>`:""}</div></div><div class="sh-foot">Reçu généré par Virtual School</div></div>`}
+function finCard(){const cs=classes();if(!cs.length)return"";let exp=0,got=0;
+const rows=cs.map(c=>{const S=D.students.filter(s=>s.cl==c),due=D.fees[c]||0,e=S.length*due,g=S.reduce((u,s)=>u+paidOf(s.i),0);exp+=e;got+=g;return{c,n:S.length,e,g}}),ms={};
+D.pay.filter(p=>!p.voided).forEach(p=>{const k=String(p.created_at).slice(0,7);ms[k]=(ms[k]||0)+Number(p.amount)});const keys=Object.keys(ms).sort().slice(-6),mx=Math.max(1,...keys.map(k=>ms[k]));
+return `<div class="card"><h2 style="margin-top:0">Tableau de bord financier</h2><div class="chips"><div><b>${money(exp)}</b><small>Attendu</small></div><div><b>${money(got)}</b><small>Encaissé</small></div><div><b>${money(Math.max(0,exp-got))}</b><small>Reste</small></div><div><b>${exp?Math.round(got/exp*100)+" %":"–"}</b><small>Recouvrement</small></div></div>
+${keys.length?`<h2>Encaissements par mois</h2><div class="hist">${keys.map(k=>`<div><i style="height:${Math.round(ms[k]/mx*100)}%"></i>${esc(k.slice(5))}/${esc(k.slice(2,4))}<br>${new Intl.NumberFormat("fr-FR",{notation:"compact"}).format(ms[k])}</div>`).join("")}</div>`:""}
+<h2>Par classe</h2><div class="scroll"><table><tr><th>Classe</th><th>Élèves</th><th>Attendu</th><th>Encaissé</th><th>Reste</th><th>Recouvrement</th></tr>${rows.map(o=>`<tr><td>${esc(o.c)}</td><td>${o.n}</td><td>${money(o.e)}</td><td>${money(o.g)}</td><td>${money(Math.max(0,o.e-o.g))}</td><td>${o.e?Math.round(o.g/o.e*100)+" %":"–"}</td></tr>`).join("")}</table></div></div>`}
+async function exportAll(){const aud=await fetchAll("audit","*",q=>q.order("id")),rq=await fetchAll("requests","*",q=>q.order("created_at")),all=a=>D.levels.flatMap(l=>l[a]),nm=(a,i)=>(all(a).find(x=>x.i==i)||{}).n||"?",sn=id=>D.students.find(x=>x.i==id)||{},d10=t=>String(t||"").replace("T"," ").slice(0,19);
+const files=[{name:"LISEZ-MOI.txt",data:"Sauvegarde complète de "+D.school+"\r\nGénérée par Virtual School le "+new Date().toLocaleString("fr-FR")+"\r\n\r\ndonnees-completes.json : toutes les données (pour restauration technique)\r\neleves.csv, notes.csv, absences.csv, paiements.csv, historique-paiements.csv, journal.csv : tableaux lisibles dans Excel (séparateur point-virgule).\r\n\r\nCe fichier contient des données personnelles d’élèves et les codes d’accès des parents : conservez-le en lieu sûr.\r\n"},
+{name:"eleves.csv",data:csvOf([["Matricule","Nom","Classe","Niveau","Code parent","Téléphone parent"],...D.students.map(s=>[s.mat,s.n,s.cl,LV(s.cl).n,(D.codes[s.i]||{}).c||"",(D.codes[s.i]||{}).p||""])])},
+{name:"notes.csv",data:csvOf([["Classe","Matricule","Élève","Période","Matière","Évaluation","Notes"],...Object.keys(D.notes).map(k=>{const[p,st,sub,ty]=k.split("|"),s=sn(st);return[s.cl||"",s.mat||"",s.n||"",nm("periods",p),nm("subjects",sub),nm("types",ty),D.notes[k]]})])},
+{name:"absences.csv",data:csvOf([["Date","Matricule","Élève","Type","Justifiée","Enregistré par"],...D.abs.map(a=>[a.day,sn(a.student_id).mat||"",sn(a.student_id).n||"",a.kind,a.justified?"oui":"non",a.by_name||""])])},
+{name:"paiements.csv",data:csvOf([["Date","Reçu","Matricule","Élève","Montant","Statut","Motif d’annulation","Enregistré par"],...D.pay.map(p=>[d10(p.created_at),p.receipt||"",sn(p.student_id).mat||"",sn(p.student_id).n||"",p.amount,p.voided?"annulé":p.edited?"modifié":"valide",p.void_reason||"",p.by_name||""])])},
+{name:"historique-paiements.csv",data:csvOf([["Date","Action","Matricule","Élève","Ancien montant","Nouveau montant","Motif","Par"],...D.payh.map(h=>[d10(h.at),h.action,sn(h.student_id).mat||"",sn(h.student_id).n||"",h.old_amount??"",h.new_amount??"",h.reason||"",h.by_name||""])])},
+{name:"journal.csv",data:csvOf([["Date","Auteur","Action","Avant","Après"],...aud.map(a=>[d10(a.at),a.who||"",a.what||"",a.old_v||"",a.new_v||""])])},
+{name:"donnees-completes.json",data:JSON.stringify({exporte_le:new Date().toISOString(),etablissement:D.school,portail:D.portal,niveaux:D.levels,classes_niveaux:D.classMap,marque:D.brand,modele_bulletin:D.bs,frais_par_classe:D.fees,monnaie:D.cur,eleves:D.students.map(s=>({...s,code_parent:(D.codes[s.i]||{}).c,telephone:(D.codes[s.i]||{}).p})),notes:D.notes,absences:D.abs,paiements:D.pay,historique_paiements:D.payh,demandes:rq,journal:aud},null,1)}];
+dl("sauvegarde-"+(D.school||"ecole").replace(/[^\w]+/g,"-")+"-"+today()+".zip",zipStore(files))}
+
 function vSec(){return `<div class="card"><h2 style="margin-top:0">Mon mot de passe</h2><div class="g2"><div><label>Nouveau mot de passe (8 caractères minimum)</label><input id="nc1" type="password"></div><div><label>Confirmer</label><input id="nc2" type="password"></div></div><button class="add" data-a="chpw" style="margin-top:8px">Changer le mot de passe</button></div>
 <div class="card"><h2 style="margin-top:0">Double authentification</h2>${MFS?'<p class="ok">✅ Activée : un code de votre téléphone est demandé à chaque connexion de l’administrateur.</p><button class="x" data-a="mfaoff">Désactiver</button>':MFE?`<p class="hint">1. Installez une application d’authentification (Google Authenticator, Microsoft Authenticator…). 2. Scannez ce code. 3. Saisissez le code à 6 chiffres affiché.</p><img src="${esc(MFE.qr)}" alt="" style="width:170px;height:170px;background:#fff;border-radius:10px"><p class="hint">Code manuel : <b>${esc(MFE.secret)}</b></p><div class="bar"><input id="mfc" inputmode="numeric" placeholder="123456" style="max-width:160px"><button class="add" data-a="mfaconf">Confirmer</button></div>`:'<p class="hint">Fortement recommandée : même si quelqu’un découvre votre mot de passe, il ne pourra pas se connecter sans votre téléphone. Une fois activée, elle est aussi exigée par la base de données pour toutes les actions d’administration.</p><button class="add" data-a="mfaon">Activer la double authentification</button>'}</div>
+<div class="card"><h2 style="margin-top:0">Sauvegarde complète</h2><p class="hint">Téléchargez toutes les données de votre établissement (élèves, notes, absences, paiements, journal) dans un seul fichier ZIP lisible dans Excel. À conserver en lieu sûr : il contient des données personnelles.</p><button class="add" data-a="export">Télécharger la sauvegarde complète</button></div>
 <div class="card"><h2 style="margin-top:0">Intégrité du journal</h2><p class="hint">Chaque action est enregistrée avec sa date, son heure et son auteur, puis chaînée cryptographiquement à la précédente. Cette vérification détecte toute tentative de modification ou de suppression.</p><button class="add" data-a="verify">Vérifier l’intégrité du journal</button></div>
 <div class="card"><h2 style="margin-top:0">Journal de sécurité (100 dernières actions)</h2>${D.log.map(l=>`<div class="hint" style="margin:0 0 4px">${esc(l.t)} · <b>${esc(l.w)}</b> · ${esc(l.k)}${l.o||l.v?" : « "+esc(l.o)+" » → « "+esc(l.v)+" »":""}</div>`).join("")||'<p class="hint">Journal vide.</p>'}</div>`}
 
@@ -482,16 +661,16 @@ return `<div class="card"><h2 style="margin-top:0">Guide d’utilisation</h2><p 
 <div class="card"><h2 style="margin-top:0">Installer Virtual School sur votre téléphone</h2><p class="hint">Une icône apparaît avec vos autres applications : plus besoin de chercher le lien.</p>
 ${INST?'<button class="add" data-a="install">Installer sur cet appareil</button>':'<p class="hint" style="margin:0"><b>Android (Chrome)</b> : ouvrez le menu ⋮ puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».<br><b>iPhone (Safari)</b> : touchez le bouton Partager, puis « Sur l’écran d’accueil ».</p>'}</div>
 <div class="card"><h2 style="margin-top:0">Pour commencer</h2>${a?'<ol style="margin:0;padding-left:20px;line-height:1.8"><li>Onglet <b>Règles</b> : logo, niveaux, périodes, matières, coefficients.</li><li>Onglet <b>Élèves</b> : ajoutez vos classes et vos élèves.</li><li>Onglet <b>Professeurs</b> : donnez le code de l’établissement et approuvez les comptes.</li><li>Onglets <b>Notes</b> et <b>Absences</b> : la saisie commence.</li><li>Onglet <b>Bulletins</b> : consultez et imprimez.</li><li>Onglet <b>Parents</b> : publiez les résultats et envoyez les codes.</li></ol>':'<ol style="margin:0;padding-left:20px;line-height:1.8"><li>Onglet <b>Notes</b> : choisissez classe, période, matière et type d’évaluation.</li><li>Saisissez les notes (plusieurs notes : séparées par un espace) puis Entrée.</li><li>Onglet <b>Absences</b> : signalez absences et retards.</li><li>Onglet <b>Ma classe</b> : suivez les résultats.</li></ol>'}</div>`}
-function render(){if(PQ){renderParent();return}const root=document.getElementById("app");applyBrand();
+function render(){if(VQ){renderVerify();return}if(PQ){renderParent();return}const root=document.getElementById("app");applyBrand();
 if(!PR){root.innerHTML=`<main>${vAuth()}</main>`;return}
 if(!PR.approved){root.innerHTML=`<main>${vPending()}</main>`;return}
 if(BILL&&!BILL.active){root.innerHTML=`<header class="np top"><div class="in"><div class="brand"><div class="hmark">${VSMARK}</div><div><h1>${esc(BILL.name)}</h1><span class="tag">VIRTUAL SCHOOL</span></div></div><div class="bar" style="margin:0"><button data-a="refresh">Actualiser</button><button data-a="logout">Déconnexion</button></div></div></header><main>${billCard()}</main>`;return}
 ensure();const np=D.req.filter(r=>r.s=="en attente").length+(adm()?D.profs.filter(p=>!p.ok).length:0);
-const tabs=adm()?[["rules","Règles"],["stud","Élèves"],["profs","Professeurs"],["notes","Notes"],["abs","Absences"],["req","Demandes"+(np?" ("+np+")":"")],["bull","Bulletins"],["com","Devoir commun"],["par","Parents"],["fees","Frais"],["bs","Modèle du bulletin"],["guide","Guide"],["sug","Suggestions"],["bill","Abonnement"],["sec","Sécurité"],...(BILL&&BILL.owner?[["own","Propriétaire"]]:[])]:[["notes","Notes"],["abs","Absences"],["bull","Ma classe"],["guide","Guide"]];
-if(!tabs.find(t=>t[0]==UI.tab)&&!((UI.tab=="sheet"||UI.tab=="sheets")&&adm()))UI.tab=tabs[0][0];
+const tabs=adm()?[["rules","Règles"],["stud","Élèves"],["imp","Importer"],["profs","Professeurs"],["notes","Notes"],["abs","Absences"],["req","Demandes"+(np?" ("+np+")":"")],["bull","Bulletins"],["com","Devoir commun"],["par","Parents"],["fees","Frais"],["bs","Modèle du bulletin"],["guide","Guide"],["sug","Suggestions"],["bill","Abonnement"],["sec","Sécurité"],...(BILL&&BILL.owner?[["own","Propriétaire"]]:[])]:[["notes","Notes"],["abs","Absences"],["bull","Ma classe"],["guide","Guide"]];
+if(!tabs.find(t=>t[0]==UI.tab)&&!((UI.tab=="sheet"||UI.tab=="sheets"||UI.tab=="receipt")&&adm()))UI.tab=tabs[0][0];
 const until=BILL?[BILL.trial_end,BILL.paid_until].filter(Boolean).map(x=>new Date(x)).sort((x,y)=>y-x)[0]:null,dl=until?Math.ceil((until-new Date())/864e5):99,pd=BILL&&BILL.paid_until&&new Date(BILL.paid_until)>new Date(),
 warn=adm()&&BILL&&dl<=14&&UI.tab!="bill"?`<div class="warn np"><span>${pd?"Votre abonnement expire dans "+dl+" jour(s).":"Essai gratuit : "+dl+" jour(s) restant(s)."}</span><button class="add" data-a="tab" data-i="bill">S’abonner</button></div>`:"";
-const V={rules:vRules,stud:vStud,profs:vProfs,notes:vNotes,req:vReq,bull:vBull,sheet:vSheet,sheets:vSheets,bs:vBs,abs:vAbs,com:vCom,par:vPar,fees:vFees,sec:vSec,sug:vSug,guide:vGuide,bill:billTab,own:vOwn}[UI.tab];
+const V={rules:vRules,stud:vStud,profs:vProfs,notes:vNotes,req:vReq,bull:vBull,sheet:vSheet,sheets:vSheets,bs:vBs,abs:vAbs,com:vCom,par:vPar,fees:vFees,sec:vSec,sug:vSug,guide:vGuide,imp:vImp,receipt:vReceipt,bill:billTab,own:vOwn}[UI.tab];
 root.innerHTML=`<header class="np top"><div class="in"><div class="brand">${LG()?`<img src="${esc(LG())}" alt="">`:`<div class="hmark">${VSMARK}</div>`}<div><h1 id="hs">${esc(D.school)}</h1><span class="tag">VIRTUAL SCHOOL</span></div></div><div class="bar" style="margin:0"><span class="hint" style="margin:0">${esc(PR.full_name)}</span><button data-a="refresh">Actualiser</button><button data-a="logout">Déconnexion</button></div></div></header>${warn}
 <nav class="np">${tabs.map(([k,l])=>`<button data-a="tab" data-i="${k}" class="${UI.tab==k?"on":""}">${l}</button>`).join("")}</nav><main>${V()}</main>`}
 
@@ -517,6 +696,8 @@ if(d.just){ck(await sb.rpc("set_absence",{p_id:d.just,p_justified:t.checked,p_de
 if(d.ph){const v=t.value.trim();ck(await sb.from("students").update({phone:v}).eq("id",d.ph));if(D.codes[d.ph])D.codes[d.ph].p=v;return}
 if(d.cur!==undefined){D.cur=t.value.trim()||"FCFA";await saveCfg();return}
 if(d.fee!==undefined){D.fees[d.fee]=parseFloat(t.value)||0;await saveCfg();render();return}
+if(d.imp!==undefined){if(d.imp=="s")IMP.st=t.value;else if(d.imp=="n")IMP.nt=t.value;else IMP.dc=t.value;return}
+if(d.impf!==undefined){const f=t.files[0];if(!f)return;const tx=await readFile(f);if(d.impf=="s")IMP.st=tx;else IMP.nt=tx;render();return}
 if(d.proof!==undefined){PROOF=await fileToData(t.files[0],1000,.75);return}
 if(d.sfile!==undefined){SFILE=await fileToData(t.files[0],1200,.8);return}
 if(d.bs){const ks=d.bs.split("."),last=ks.pop(),o=ks.reduce((q,k)=>q[k],D.bs);o[last]=t.type=="checkbox"?t.checked:t.value;await saveCfg();render();return}
@@ -573,7 +754,7 @@ case"delabs":if(!confirm("Supprimer cet enregistrement ?"))return;ck(await sb.rp
 case"copy":try{await navigator.clipboard.writeText(plink());alert("Lien copié.")}catch{alert("Copiez le lien manuellement.")}return;
 case"regen":{if(!confirm("Remplacer le code de cet élève ? L’ancien ne fonctionnera plus."))return;const r=ck(await sb.rpc("regen_code",{p_student:d.i}));if(D.codes[d.i])D.codes[d.i].c=r.data;break}
 case"publish":{const L=LV(UI.cl),p=L.periods.find(x=>x.i==UI.p);if(!p)return;
-const rows=D.students.filter(x=>x.cl==UI.cl).map(x=>({student:x.i,period:p.i,data:bdata(x,L,p)}));
+const rows=D.students.filter(x=>x.cl==UI.cl).map(x=>{const X=bdata(x,L,p);return{student:x.i,period:p.i,data:X,chk:chkOf(X)}});
 const r=ck(await sb.rpc("publish_results",{p_rows:rows}));alert(r.data+" bulletin(s) publié(s) pour les parents.");await loadAll();break}
 case"pay":{const el=document.getElementById("pa"+d.i),v=parseFloat((el.value||"").replace(",",".")),due=D.fees[(D.students.find(x=>x.i==d.i)||{}).cl]||0,bal=due-paidOf(d.i);
 if(!(v>0)){alert("Montant invalide.");return}
@@ -595,6 +776,22 @@ case"mfaon":{const r=ck(await sb.auth.mfa.enroll({factorType:"totp",friendlyName
 case"mfaconf":{const ch=ck(await sb.auth.mfa.challenge({factorId:MFE.id}));ck(await sb.auth.mfa.verify({factorId:MFE.id,challengeId:ch.data.id,code:val("mfc").trim()}));MFE=null;MFS=true;alert("Double authentification activée.");break}
 case"mfaoff":{if(!confirm("Désactiver la double authentification ?"))return;const f=ck(await sb.auth.mfa.listFactors());for(const x of (f.data.totp||[]))ck(await sb.auth.mfa.unenroll({factorId:x.id}));MFS=false;break}
 case"install":if(INST){INST.prompt();try{await INST.userChoice}catch{}INST=null}break;
+case"tplstud":dl("modele-eleves.csv",csvOf([["Nom","Classe","Téléphone du parent"],["DIALLO Awa","6ème A","+22790000000"],["MAÏGA Moussa","6ème A",""]]),"text/csv;charset=utf-8");return;
+case"tplnotes":{const L=LV(UI.ic),S=D.students.filter(s=>s.cl==UI.ic);dl("modele-notes-"+UI.ic.replace(/[^\w]+/g,"-")+".csv",csvOf([["Matricule","Nom",...L.subjects.map(x=>x.n)],...S.map(s=>[s.mat,s.n,...L.subjects.map(()=>"")])]),"text/csv;charset=utf-8");return}
+case"impsan":IMP.sa=anaStud();break;
+case"impgo":{const A=IMP.sa;if(!A||!A.items.length)return;const lv=UI.il||D.levels[0].i,by={};A.items.forEach(x=>(by[x.cl]=by[x.cl]||[]).push(x));
+for(const c of Object.keys(by))if(!D.classMap[c])D.classMap[c]=lv;await saveCfg();
+for(const c of Object.keys(by)){const names=by[c].map(x=>x.n);for(let i=0;i<names.length;i+=200)ck(await sb.rpc("add_students",{p_cl:c,p_names:names.slice(i,i+200)}))}
+await loadAll();for(const x of A.items){if(!x.tel)continue;const st=D.students.filter(y=>y.cl==x.cl&&nz(y.n)==nz(x.n)).pop();if(st)ck(await sb.from("students").update({phone:x.tel}).eq("id",st.i))}
+await loadAdmin();IMP.sa=null;IMP.st="";alert(A.items.length+" élève(s) importé(s).");break}
+case"impnsan":IMP.na=anaNotes();break;
+case"impngo":{const N=IMP.na;if(!N||!N.items.length)return;const L=LV(UI.ic),lab=UI.ic+" · "+((L.periods.find(x=>x.i==UI.ip)||{}).n||"")+" · "+((L.types.find(x=>x.i==UI.it)||{}).n||"");let a=0,k=0,b=0;
+for(let i=0;i<N.items.length;i+=500){const r=ck(await sb.rpc("import_notes",{p_items:N.items.slice(i,i+500),p_label:lab})).data;a+=r.added;k+=r.skipped;b+=r.bad}
+await loadAll();IMP.na=null;IMP.nt="";alert(a+" note(s) ajoutée(s), "+k+" ignorée(s) (déjà saisies), "+b+" refusée(s).");break}
+case"seed":await seedDemo();break;
+case"resetdemo":{if(!confirm("Effacer TOUTES les données de cette école de démonstration ?"))return;ck(await sb.rpc("reset_demo"));await loadAll();alert("Démonstration réinitialisée.");break}
+case"receipt":UI.rid=d.i;UI.tab="receipt";break;
+case"export":await exportAll();return;
 case"ownref":await loadOwner();break;
 case"ownbill":{const note=prompt("Note (facultatif) :")||"";ck(await sb.rpc("owner_decide_billing",{p_id:d.i,p_ok:d.k=="1",p_note:note}));await loadOwner();break}
 case"ownsusp":ck(await sb.rpc("owner_set_school",{p_id:d.i,p_suspended:d.k=="1"}));await loadOwner();break;
@@ -615,5 +812,5 @@ ck(await sb.auth.updateUser({password:n}));alert("Mot de passe modifié.");break
 }catch(err){alert(err.message||err);return}
 render()});
 
-(async()=>{if(PQ){render();return}if(REC){UI.mode="recover";render();return}const{data:{session}}=await sb.auth.getSession();if(session)await afterLogin();else render()})();
+(async()=>{if(VQ){await doVerify();return}if(PQ){render();return}if(REC){UI.mode="recover";render();return}const{data:{session}}=await sb.auth.getSession();if(session)await afterLogin();else render()})();
 </script></body></html>
